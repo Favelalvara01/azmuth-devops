@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-06 01:11",
+  "generado": "2026-12-06 23:19",
   "producto": {
     "complejidad": {
       "funciones_analizadas": 390,
@@ -385,14 +385,14 @@
       }
     },
     "cobertura": {
-      "total": 89.23,
+      "total": 89.28,
       "por_archivo": {
         "acciones_remotas.py": 100.0,
         "adjuntos.py": 92.65,
         "app_desktop.py": 49.44,
         "basedatos.py": 100.0,
         "cerebro.py": 83.06,
-        "chats.py": 97.3,
+        "chats.py": 99.1,
         "config.py": 93.33,
         "confirmaciones.py": 100.0,
         "deepseek_ia.py": 62.92,
@@ -433,12 +433,12 @@
         "tematicas.py": 97.79,
         "voice.py": 72.88
       },
-      "lineas_cubiertas": 3122,
+      "lineas_cubiertas": 3124,
       "lineas_ejecutables": 3499
     },
     "densidad_defectos": {
-      "defectos_totales": 25,
-      "por_kloc": 4.99,
+      "defectos_totales": 27,
+      "por_kloc": 5.38,
       "abiertos": 0,
       "abiertos_por_kloc": 0.0,
       "por_archivo": {
@@ -457,42 +457,44 @@
         "skills/tiempo.py": 1,
         "tests/conftest.py": 1,
         "tematicas.py": 1,
-        "tests/selenium/conftest.py": 1
+        "tests/selenium/conftest.py": 1,
+        "Dockerfile": 1,
+        "azmuth.html": 1
       }
     },
     "mantenibilidad_promedio": 66.35
   },
   "proceso": {
-    "mttd_horas": 317.13,
-    "mttd_dias": 13.21,
-    "mttr_horas": 2.84,
-    "mttr_minutos": 170,
-    "defectos_reparados": 25,
+    "mttd_horas": 399.88,
+    "mttd_dias": 16.66,
+    "mttr_horas": 4.26,
+    "mttr_minutos": 255,
+    "defectos_reparados": 27,
     "defectos_por_fase": {
-      "revision": 4,
+      "revision": 6,
       "pruebas": 10,
       "produccion": 10
     },
     "eficacia_pruebas": {
       "detectados_en_pruebas": 10,
       "graves_detectados_en_pruebas": 3,
-      "graves_totales": 7,
-      "dre_porcentaje": 56.0,
+      "graves_totales": 8,
+      "dre_porcentaje": 59.26,
       "porcentaje_pruebas_vs_produccion": 50.0
     },
     "ejecucion_pruebas": {
-      "total": 718,
-      "aprobadas": 709,
+      "total": 720,
+      "aprobadas": 711,
       "fallidas": 0,
       "defectos_conocidos_xfail": 9,
-      "tiempo_seg": 63.64
+      "tiempo_seg": 58.73
     }
   },
   "proyecto": {
     "eficacia_revision": {
-      "defectos_en_revision": 4,
-      "defectos_totales": 25,
-      "porcentaje": 16.0
+      "defectos_en_revision": 6,
+      "defectos_totales": 27,
+      "porcentaje": 22.22
     },
     "desviacion": {
       "horas_estimadas": 102.0,
@@ -561,8 +563,8 @@
           "desviacion_porcentaje": 60.0,
           "puntos_historia": 8,
           "sloc": 808,
-          "defectos": 7,
-          "densidad_defectos_kloc": 8.66,
+          "defectos": 8,
+          "densidad_defectos_kloc": 9.9,
           "horas_por_punto": 2.0
         },
         {
@@ -587,7 +589,7 @@
           "desviacion_porcentaje": 12.5,
           "puntos_historia": 5,
           "sloc": 0,
-          "defectos": 0,
+          "defectos": 1,
           "densidad_defectos_kloc": null,
           "horas_por_punto": 1.8
         },
