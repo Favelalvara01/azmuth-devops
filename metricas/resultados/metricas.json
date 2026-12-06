@@ -1,25 +1,32 @@
 {
-  "generado": "2026-11-15 01:15",
+  "generado": "2026-12-06 01:11",
   "producto": {
     "complejidad": {
-      "funciones_analizadas": 298,
-      "promedio": 3.59,
-      "mediana": 2.5,
+      "funciones_analizadas": 390,
+      "promedio": 3.67,
+      "mediana": 3.0,
       "maxima": 16,
       "distribucion_rangos": {
-        "A": 245,
-        "B": 37,
-        "C": 16,
+        "A": 313,
+        "B": 55,
+        "C": 22,
         "D": 0,
         "E": 0,
         "F": 0
       },
-      "porcentaje_A_B": 94.63,
+      "porcentaje_A_B": 94.36,
       "top10": [
+        {
+          "archivo": "gemini.py",
+          "funcion": "completar_stream",
+          "linea": 142,
+          "complejidad": 16,
+          "rango": "C"
+        },
         {
           "archivo": "tematicas.py",
           "funcion": "_sintetizar",
-          "linea": 238,
+          "linea": 393,
           "complejidad": 16,
           "rango": "C"
         },
@@ -38,10 +45,24 @@
           "rango": "C"
         },
         {
+          "archivo": "cerebro.py",
+          "funcion": "completar_stream",
+          "linea": 149,
+          "complejidad": 14,
+          "rango": "C"
+        },
+        {
           "archivo": "skills/recordatorios.py",
           "funcion": "intentar",
           "linea": 96,
           "complejidad": 14,
+          "rango": "C"
+        },
+        {
+          "archivo": "cerebro.py",
+          "funcion": "preguntar_flujo",
+          "linea": 220,
+          "complejidad": 13,
           "rango": "C"
         },
         {
@@ -64,35 +85,14 @@
           "linea": 36,
           "complejidad": 13,
           "rango": "C"
-        },
-        {
-          "archivo": "skills/tiempo.py",
-          "funcion": "_recomendaciones",
-          "linea": 71,
-          "complejidad": 13,
-          "rango": "C"
-        },
-        {
-          "archivo": "skills/web.py",
-          "funcion": "intentar",
-          "linea": 93,
-          "complejidad": 13,
-          "rango": "C"
-        },
-        {
-          "archivo": "deepseek_ia.py",
-          "funcion": "completar",
-          "linea": 82,
-          "complejidad": 12,
-          "rango": "C"
         }
       ]
     },
     "lineas": {
-      "archivos": 42,
-      "loc": 5704,
-      "sloc": 4005,
-      "kloc": 4.0,
+      "archivos": 48,
+      "loc": 7055,
+      "sloc": 5015,
+      "kloc": 5.01,
       "por_archivo": {
         "acciones_remotas.py": {
           "loc": 123,
@@ -100,35 +100,41 @@
           "comentarios": 9,
           "mi": 67.14
         },
+        "adjuntos.py": {
+          "loc": 95,
+          "sloc": 68,
+          "comentarios": 12,
+          "mi": 63.29
+        },
         "app_desktop.py": {
-          "loc": 113,
-          "sloc": 74,
-          "comentarios": 15,
-          "mi": 70.09
+          "loc": 165,
+          "sloc": 110,
+          "comentarios": 22,
+          "mi": 64.26
         },
         "basedatos.py": {
-          "loc": 136,
-          "sloc": 98,
-          "comentarios": 17,
-          "mi": 89.31
+          "loc": 139,
+          "sloc": 100,
+          "comentarios": 18,
+          "mi": 84.8
         },
         "cerebro.py": {
-          "loc": 298,
-          "sloc": 211,
-          "comentarios": 33,
-          "mi": 43.06
+          "loc": 416,
+          "sloc": 310,
+          "comentarios": 42,
+          "mi": 30.79
         },
         "chats.py": {
-          "loc": 138,
-          "sloc": 89,
-          "comentarios": 15,
-          "mi": 58.53
+          "loc": 181,
+          "sloc": 122,
+          "comentarios": 21,
+          "mi": 52.31
         },
         "config.py": {
-          "loc": 70,
-          "sloc": 36,
-          "comentarios": 26,
-          "mi": 76.3
+          "loc": 89,
+          "sloc": 46,
+          "comentarios": 31,
+          "mi": 73.76
         },
         "confirmaciones.py": {
           "loc": 75,
@@ -137,10 +143,10 @@
           "mi": 69.02
         },
         "deepseek_ia.py": {
-          "loc": 111,
-          "sloc": 79,
+          "loc": 133,
+          "sloc": 98,
           "comentarios": 10,
-          "mi": 56.9
+          "mi": 50.31
         },
         "estado.py": {
           "loc": 175,
@@ -149,16 +155,16 @@
           "mi": 69.1
         },
         "gemini.py": {
-          "loc": 137,
-          "sloc": 97,
-          "comentarios": 18,
-          "mi": 55.84
+          "loc": 165,
+          "sloc": 121,
+          "comentarios": 20,
+          "mi": 49.27
         },
         "groq_ia.py": {
-          "loc": 114,
-          "sloc": 78,
-          "comentarios": 9,
-          "mi": 56.84
+          "loc": 142,
+          "sloc": 102,
+          "comentarios": 12,
+          "mi": 51.23
         },
         "idioma.py": {
           "loc": 71,
@@ -166,11 +172,17 @@
           "comentarios": 6,
           "mi": 71.03
         },
+        "interfaz.py": {
+          "loc": 106,
+          "sloc": 73,
+          "comentarios": 11,
+          "mi": 62.39
+        },
         "main.py": {
-          "loc": 429,
-          "sloc": 298,
-          "comentarios": 48,
-          "mi": 39.98
+          "loc": 484,
+          "sloc": 338,
+          "comentarios": 54,
+          "mi": 36.52
         },
         "migrar_json_a_sqlite.py": {
           "loc": 166,
@@ -191,10 +203,10 @@
           "mi": 88.65
         },
         "nucleo.py": {
-          "loc": 41,
-          "sloc": 21,
-          "comentarios": 12,
-          "mi": 88.08
+          "loc": 76,
+          "sloc": 50,
+          "comentarios": 16,
+          "mi": 71.37
         },
         "rutas.py": {
           "loc": 15,
@@ -202,17 +214,29 @@
           "comentarios": 5,
           "mi": 100.0
         },
+        "seguridad.py": {
+          "loc": 151,
+          "sloc": 100,
+          "comentarios": 20,
+          "mi": 56.13
+        },
         "servidor.py": {
-          "loc": 607,
-          "sloc": 496,
-          "comentarios": 19,
-          "mi": 38.76
+          "loc": 757,
+          "sloc": 607,
+          "comentarios": 26,
+          "mi": 30.6
+        },
+        "sse.py": {
+          "loc": 29,
+          "sloc": 14,
+          "comentarios": 10,
+          "mi": 89.78
         },
         "tematicas.py": {
-          "loc": 304,
-          "sloc": 231,
-          "comentarios": 20,
-          "mi": 32.67
+          "loc": 461,
+          "sloc": 351,
+          "comentarios": 37,
+          "mi": 27.1
         },
         "voice.py": {
           "loc": 101,
@@ -329,10 +353,10 @@
           "mi": 100.0
         },
         "skills/temas.py": {
-          "loc": 82,
-          "sloc": 64,
-          "comentarios": 6,
-          "mi": 66.51
+          "loc": 111,
+          "sloc": 91,
+          "comentarios": 8,
+          "mi": 66.03
         },
         "skills/tiempo.py": {
           "loc": 181,
@@ -345,30 +369,45 @@
           "sloc": 115,
           "comentarios": 26,
           "mi": 58.66
+        },
+        "calidad/sonarqube/capturas_sonarqube.py": {
+          "loc": 77,
+          "sloc": 61,
+          "comentarios": 10,
+          "mi": 71.37
+        },
+        "calidad/sonarqube/exportar_resultados.py": {
+          "loc": 154,
+          "sloc": 120,
+          "comentarios": 7,
+          "mi": 46.89
         }
       }
     },
     "cobertura": {
-      "total": 87.87,
+      "total": 89.23,
       "por_archivo": {
         "acciones_remotas.py": 100.0,
-        "app_desktop.py": 0.0,
+        "adjuntos.py": 92.65,
+        "app_desktop.py": 49.44,
         "basedatos.py": 100.0,
-        "cerebro.py": 82.24,
-        "chats.py": 96.2,
-        "config.py": 97.14,
+        "cerebro.py": 83.06,
+        "chats.py": 97.3,
+        "config.py": 93.33,
         "confirmaciones.py": 100.0,
-        "deepseek_ia.py": 75.0,
+        "deepseek_ia.py": 62.92,
         "estado.py": 80.0,
-        "gemini.py": 94.25,
-        "groq_ia.py": 95.89,
+        "gemini.py": 89.91,
+        "groq_ia.py": 94.79,
         "idioma.py": 89.47,
-        "main.py": 91.38,
+        "interfaz.py": 98.25,
+        "main.py": 90.46,
         "monitoreo.py": 88.89,
         "notificaciones.py": 100.0,
-        "nucleo.py": 100.0,
+        "nucleo.py": 97.92,
         "rutas.py": 100.0,
-        "servidor.py": 96.59,
+        "seguridad.py": 93.41,
+        "servidor.py": 97.5,
         "skills/__init__.py": 95.83,
         "skills/_compat.py": 53.85,
         "skills/aplicaciones.py": 88.99,
@@ -390,15 +429,16 @@
         "skills/temas.py": 97.44,
         "skills/tiempo.py": 94.5,
         "skills/web.py": 75.0,
-        "tematicas.py": 95.9,
+        "sse.py": 100.0,
+        "tematicas.py": 97.79,
         "voice.py": 72.88
       },
-      "lineas_cubiertas": 2462,
-      "lineas_ejecutables": 2802
+      "lineas_cubiertas": 3122,
+      "lineas_ejecutables": 3499
     },
     "densidad_defectos": {
-      "defectos_totales": 23,
-      "por_kloc": 5.74,
+      "defectos_totales": 25,
+      "por_kloc": 4.99,
       "abiertos": 0,
       "abiertos_por_kloc": 0.0,
       "por_archivo": {
@@ -415,42 +455,44 @@
         "skills/idiomas.py": 1,
         "skills/notas.py": 1,
         "skills/tiempo.py": 1,
-        "tests/conftest.py": 1
+        "tests/conftest.py": 1,
+        "tematicas.py": 1,
+        "tests/selenium/conftest.py": 1
       }
     },
-    "mantenibilidad_promedio": 68.56
+    "mantenibilidad_promedio": 66.35
   },
   "proceso": {
-    "mttd_horas": 334.65,
-    "mttd_dias": 13.94,
-    "mttr_horas": 3.08,
-    "mttr_minutos": 185,
-    "defectos_reparados": 23,
+    "mttd_horas": 317.13,
+    "mttd_dias": 13.21,
+    "mttr_horas": 2.84,
+    "mttr_minutos": 170,
+    "defectos_reparados": 25,
     "defectos_por_fase": {
-      "revision": 3,
-      "pruebas": 9,
+      "revision": 4,
+      "pruebas": 10,
       "produccion": 10
     },
     "eficacia_pruebas": {
-      "detectados_en_pruebas": 9,
+      "detectados_en_pruebas": 10,
       "graves_detectados_en_pruebas": 3,
       "graves_totales": 7,
-      "dre_porcentaje": 52.17,
-      "porcentaje_pruebas_vs_produccion": 47.37
+      "dre_porcentaje": 56.0,
+      "porcentaje_pruebas_vs_produccion": 50.0
     },
     "ejecucion_pruebas": {
-      "total": 576,
-      "aprobadas": 567,
+      "total": 718,
+      "aprobadas": 709,
       "fallidas": 0,
       "defectos_conocidos_xfail": 9,
-      "tiempo_seg": 19.07
+      "tiempo_seg": 63.64
     }
   },
   "proyecto": {
     "eficacia_revision": {
-      "defectos_en_revision": 3,
-      "defectos_totales": 23,
-      "porcentaje": 13.04
+      "defectos_en_revision": 4,
+      "defectos_totales": 25,
+      "porcentaje": 16.0
     },
     "desviacion": {
       "horas_estimadas": 102.0,
@@ -466,9 +508,9 @@
           "desviacion_horas": 4.0,
           "desviacion_porcentaje": 40.0,
           "puntos_historia": 8,
-          "sloc": 400,
+          "sloc": 450,
           "defectos": 5,
-          "densidad_defectos_kloc": 12.5,
+          "densidad_defectos_kloc": 11.11,
           "horas_por_punto": 1.75
         },
         {
@@ -505,9 +547,9 @@
           "desviacion_horas": 1.0,
           "desviacion_porcentaje": 8.33,
           "puntos_historia": 8,
-          "sloc": 504,
+          "sloc": 603,
           "defectos": 1,
-          "densidad_defectos_kloc": 1.98,
+          "densidad_defectos_kloc": 1.66,
           "horas_por_punto": 1.62
         },
         {
@@ -518,9 +560,9 @@
           "desviacion_horas": 6.0,
           "desviacion_porcentaje": 60.0,
           "puntos_historia": 8,
-          "sloc": 661,
+          "sloc": 808,
           "defectos": 7,
-          "densidad_defectos_kloc": 10.59,
+          "densidad_defectos_kloc": 8.66,
           "horas_por_punto": 2.0
         },
         {
@@ -531,7 +573,7 @@
           "desviacion_horas": -1.0,
           "desviacion_porcentaje": -16.67,
           "puntos_historia": 5,
-          "sloc": 234,
+          "sloc": 236,
           "defectos": 0,
           "densidad_defectos_kloc": 0.0,
           "horas_por_punto": 1.0
@@ -557,7 +599,7 @@
           "desviacion_horas": 2.0,
           "desviacion_porcentaje": 20.0,
           "puntos_historia": 8,
-          "sloc": 330,
+          "sloc": 392,
           "defectos": 0,
           "densidad_defectos_kloc": 0.0,
           "horas_por_punto": 1.5

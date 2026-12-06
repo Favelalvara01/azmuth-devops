@@ -1,102 +1,89 @@
 ## 🤖 Análisis de calidad con IA (claude-sonnet-4-6)
 
 # Auditoría de Calidad — Proyecto Azmuth
-**Norma:** ISO/IEC 25010 · ISO/IEC 25023 | **Fecha del reporte:** 2026-11-15
+**ISO/IEC 25010 · ISO/IEC 25023 | Generado: 2026-12-06**
 
 ---
 
 ## Dictamen general
 
-El proyecto **Azmuth** alcanza una calificación de **76 / 100**, posicionándose en un nivel de calidad **aceptable con reservas**. Sus fortalezas son la cobertura de pruebas (87,87 %), la ausencia de defectos abiertos y un análisis estático limpio (Ruff sin hallazgos); sin embargo, la DRE del 52,17 % y un MTTD de ~14 días revelan que el proceso de detección temprana es insuficiente para una liberación sin riesgo residual. **Se recomienda liberación condicionada** a la resolución de los cinco puntos del plan de mejora, con especial atención a la DRE antes del siguiente ciclo de producción.
+El proyecto **Azmuth** alcanza una calificación global de **78 / 100**, sustentada en una cobertura de pruebas sólida (89.23 %), cero defectos abiertos y un análisis estático limpio (Ruff: *All checks passed*). **El proyecto es apto para liberarse con observaciones**, condicionado a la mejora del DRE (56 %), la reducción de las funciones con complejidad ciclomática en rango C y el fortalecimiento de la cobertura en módulos críticos por debajo del 75 %.
 
 ---
 
 ## Idoneidad funcional
 
 ### Completitud funcional
-| Indicador | Valor | Referencia |
-|---|---|---|
-| Pruebas totales | 576 | — |
-| Pruebas aprobadas | 567 | — |
-| Defectos `xfail` conocidos | 9 | Funcionalidad pendiente/limitada |
-| Defectos abiertos | **0** | ✅ |
-| Cobertura global | **87,87 %** | Umbral recomendado ≥ 85 % ✅ |
+De las **718 pruebas ejecutadas**, 709 aprobaron y **0 fallaron**; los 9 casos marcados como `xfail` representan defectos conocidos y gestionados, no regresiones inesperadas. La cobertura global de **89.23 %** (3 122 / 3 499 líneas ejecutables) indica que la mayor parte del comportamiento especificado está ejercitado por pruebas automatizadas.
 
-La suite cubre 567 escenarios exitosamente. Los 9 `xfail` representan comportamientos conocidos que el equipo decidió diferir; no constituyen fallos bloqueantes pero sí indican funcionalidad **incompleta en bordes del sistema**.
+| Módulo | Cobertura | Riesgo de completitud |
+|---|---|---|
+| `app_desktop.py` | 49.44 % | 🔴 Alto |
+| `voice.py` | 72.88 % | 🟡 Medio |
+| `skills/web.py` | 75.00 % | 🟡 Medio |
+| `skills/_compat.py` | 53.85 % | 🔴 Alto |
+| `deepseek_ia.py` | 62.92 % | 🟡 Medio |
 
 ### Corrección funcional
-- **23 defectos históricos, 0 abiertos**: toda la deuda técnica de defectos está saldada al momento de la auditoría.
-- Densidad histórica de **5,74 defectos/KLOC**; en módulos tempranos como "Núcleo de voz" y "Skills básicas" la densidad fue de 12,5 y 10,68/KLOC respectivamente, lo que indica que la corrección se realizó de forma reactiva.
-- Los archivos `app_desktop.py` (0 % cobertura), `voice.py` (72,88 %), `skills/multimedia.py` (74,55 %), `skills/web.py` (75 %) y `deepseek_ia.py` (75 %) presentan zonas funcionales **sin validación automatizada**, lo que compromete la certeza de corrección en esos módulos.
+Los **25 defectos históricos** han sido **100 % reparados** (0 abiertos, 0.0 defectos abiertos/KLOC). La densidad total de **4.99 defectos/KLOC** se encuentra dentro del rango aceptable para proyectos de complejidad media-alta con integraciones de APIs externas. Los módulos con mayor concentración de defectos resueltos son `main.py` (4), `servidor.py` (3) y `estado.py` (3), lo que señala áreas de mayor volatilidad funcional.
 
 ### Pertinencia funcional
-El sistema cubre los dominios esperados para un asistente de voz con IA: reconocimiento de voz, skills de sistema, integración con múltiples LLM (Gemini, Groq, DeepSeek), persistencia SQLite, servidor remoto y modo escritorio. La arquitectura de skills desacopladas es pertinente al dominio. Sin embargo, la ausencia total de pruebas en `app_desktop.py` deja una superficie funcional sin verificar.
+La arquitectura por *skills* desacopladas, el pipeline con 11 sprints claramente delimitados y la separación de responsabilidades (núcleo, interfaz, persistencia, IA, DevOps) demuestran alineación con los requisitos de un asistente de voz multiplataforma en Windows. La integración con APIs externas (Gemini, DeepSeek, Groq, ElevenLabs) queda reflejada en los puntos de función ajustados (PF = 325.28).
 
 ---
 
 ## Fiabilidad
 
-### Madurez y disponibilidad
-| Métrica | Valor | Interpretación |
+### Métricas clave
+
+| Indicador | Valor | Interpretación |
 |---|---|---|
-| MTTD | **334,65 h (≈ 13,94 días)** | ⚠️ Muy alto: los defectos tardan ~2 semanas en detectarse |
-| MTTR | **3,08 h (185 min)** | ✅ Excelente: una vez detectado, se corrige con rapidez |
-| Defectos reparados | 23 / 23 | ✅ 100 % de cierre |
-| DRE (Defect Removal Efficiency) | **52,17 %** | 🔴 Crítico: menos de la mitad de los defectos graves se detectaron antes de producción |
+| **MTTD** | 317.13 h (13.21 días) | Tiempo elevado; los defectos tardan ~2 semanas en detectarse promedio |
+| **MTTR** | 2.84 h (170 min) | Excelente capacidad de reparación una vez detectado el defecto |
+| **DRE** | 56.0 % | Por debajo del umbral recomendado (≥ 80 %); riesgo de escapes a producción |
+| **Defectos en producción** | 10 / 25 (40 %) | Proporción alta; indica que las pruebas no capturan toda la variabilidad real |
 
-**Cálculo DRE aplicado:**
-```
-DRE = Defectos detectados en pruebas / (Defectos en pruebas + Defectos en producción)
-    = 9 / (9 + 10) × 100 = 47,37 %
+### Madurez
+El proyecto ha completado **25 reparaciones** con 0 defectos abiertos residuales, lo que indica madurez funcional alcanzada al cierre. Sin embargo, el reparto **revisión 4 / pruebas 10 / producción 10** muestra que el 40 % de los defectos llegó a producción, lo que reduce la calificación de madurez.
 
-DRE (graves) = Graves detectados en pruebas / Graves totales
-             = 3 / 7 × 100 = 42,86 %
+### Disponibilidad y tolerancia a fallos
+El MTTR de 2.84 h sugiere un proceso de despliegue ágil (Docker + GitHub Actions), compatible con alta disponibilidad operativa una vez detectada la falla. No se dispone de métricas de uptime explícitas en los datos.
 
-DRE reportado (incluye revisión) = (3 + 9) / 23 × 100 = 52,17 %
-```
-
-La DRE del 52,17 % es el indicador más preocupante del proyecto: **casi la mitad de los defectos (10/23) llegaron a producción**, incluyendo 4 defectos graves que escaparon a las pruebas. La industria considera aceptable ≥ 85 % y excelente ≥ 95 %.
-
-### Tolerancia a fallos y recuperabilidad
-- El MTTR de 3,08 h sugiere buena capacidad de recuperación operativa, apoyada por el pipeline CI/CD (GitHub Actions + Docker).
-- La eficacia de revisión del 13,04 % (3/23 defectos detectados en revisión) indica que las revisiones de código son poco sistemáticas: se recomienda fortalecer el proceso de code review antes de merge.
-- Los 9 `xfail` actúan como registro controlado de comportamientos no resueltos; es positivo que estén documentados en lugar de ignorados.
+### Recuperabilidad
+La combinación de pipeline CI/CD con Docker y el bajo MTTR indica buena recuperabilidad técnica. La presencia de `confirmaciones.py` (100 % cobertura) y `basedatos.py` (100 % cobertura) refuerza la integridad en operaciones críticas de persistencia.
 
 ---
 
 ## Mantenibilidad
 
 ### Índice de mantenibilidad
-El **índice de mantenibilidad promedio de 68,56** (escala 0–100) se clasifica como **moderado**, justo por encima del umbral de alerta (< 65). Proyectos orientados a larga vida útil deberían aspirar a ≥ 75.
+El **índice de mantenibilidad promedio de 66.35** (escala 0–100) se clasifica como **moderado**; valores entre 65–85 corresponden a código mantenible con esfuerzo razonable. No es alarmante, pero hay margen de mejora.
 
 ### Complejidad ciclomática
-| Rango | Significado | Funciones | % |
+
+| Rango | Criterio | Funciones | % |
 |---|---|---|---|
-| **A** (1–5) | Excelente | 245 | 82,21 % |
-| **B** (6–10) | Buena | 37 | 12,42 % |
-| **C** (11–15) | Moderada — refactorizar | 16 | 5,37 % |
-| **D** (16–20) | Alta — refactorizar urgente | 0 | 0 % |
-| **E** (21–25) | Muy alta | 0 | 0 % |
-| **F** (> 25) | Extrema | 0 | 0 % |
+| **A** (1–5) | Excelente | 313 | 80.26 % |
+| **B** (6–10) | Buena | 55 | 14.10 % |
+| **C** (11–15) | Moderada — refactorizar | 22 | 5.64 % |
+| **D / E / F** | Crítica | 0 | 0.00 % |
 
-✅ El **94,63 % de las funciones** están en rango A o B, lo que es un resultado muy positivo para un proyecto de 4 KLOC.
+El **94.36 % en rango A–B** es un resultado muy positivo. Las **22 funciones en rango C** concentran el riesgo de mantenibilidad. No existen funciones en rangos D, E o F, lo cual es un indicador favorable.
 
-### Funciones a refactorizar (Rango C — complejidad ≥ 11)
+### Funciones prioritarias a refactorizar
 
 | Prioridad | Archivo | Función | Línea | CC | Acción sugerida |
 |---|---|---|---|---|---|
-| 🔴 1 | `tematicas.py` | `_sintetizar` | 238 | **16** | Extraer ramas de síntesis en métodos especializados por tipo |
-| 🔴 2 | `skills/tiempo.py` | `_pronostico` | 100 | **16** | Separar lógica de parsing, cálculo y formato de respuesta |
-| 🟠 3 | `skills/apps_instaladas.py` | `intentar` | 210 | 15 | Tabla de despacho (`dict`) en lugar de cadena if/elif |
-| 🟠 4 | `skills/recordatorios.py` | `intentar` | 96 | 14 | Extraer validación de fecha/hora y persistencia |
-| 🟠 5 | `skills/apps_instaladas.py` | `resolver` | 166 | 13 | Separar resolución por tipo de aplicación |
-| 🟡 6 | `skills/multimedia.py` | `intentar` | 34 | 13 | Dividir por acción (play/pause/stop/volumen) |
-| 🟡 7 | `skills/pestanas.py` | `intentar` | 36 | 13 | Mismo patrón: tabla de despacho |
-| 🟡 8 | `skills/tiempo.py` | `_recomendaciones` | 71 | 13 | Extraer lógica por condición meteorológica |
-| 🟡 9 | `skills/web.py` | `intentar` | 93 | 13 | Separar por tipo de búsqueda/acción web |
-| 🟢 10 | `deepseek_ia.py` | `completar` | 82 | 12 | Extraer manejo de errores HTTP y reintentos |
-
-> **Nota:** El patrón dominante en las funciones `intentar` de múltiples skills sugiere que el diseño base del dispatcher de intenciones debería revisarse arquitectónicamente para reducir la complejidad estructural de forma sistémica, en lugar de refactorizar skill por skill.
+| 1 | `gemini.py` | `completar_stream` | 142 | 16 | Extraer ramificaciones de manejo de errores/reintentos a métodos auxiliares |
+| 2 | `tematicas.py` | `_sintetizar` | 393 | 16 | Separar lógica de selección de tema de la síntesis de respuesta |
+| 3 | `skills/tiempo.py` | `_pronostico` | 100 | 16 | Dividir parsing de API meteorológica en sub-funciones |
+| 4 | `skills/apps_instaladas.py` | `intentar` | 210 | 15 | Aplicar patrón *strategy* para cada tipo de app |
+| 5 | `cerebro.py` | `completar_stream` | 149 | 14 | Extraer lógica de streaming a clase dedicada |
+| 6 | `skills/recordatorios.py` | `intentar` | 96 | 14 | Separar validación de fecha/hora de la persistencia |
+| 7 | `cerebro.py` | `preguntar_flujo` | 220 | 13 | Reducir condicionales con tabla de despacho |
+| 8 | `skills/apps_instaladas.py` | `resolver` | 166 | 13 | Extraer resolución por tipo a métodos específicos |
+| 9 | `skills/multimedia.py` | `intentar` | 34 | 13 | Separar control de reproducción por formato/fuente |
+| 10 | `skills/pestanas.py` | `intentar` | 36 | 13 | Dividir lógica de gestión de pestañas por acción |
 
 ---
 
@@ -104,65 +91,37 @@ El **índice de mantenibilidad promedio de 68,56** (escala 0–100) se clasifica
 
 | Riesgo | Probabilidad | Impacto | Acción preventiva |
 |---|---|---|---|
-| **DRE baja (52,17 %)**: defectos graves escapan a producción | Alta | Alto | Implementar pruebas de regresión específicas para los 7 defectos graves; añadir pruebas de integración end-to-end para flujos críticos de voz e IA |
-| **MTTD elevado (~14 días)**: la detección tardía incrementa el costo de corrección | Alta | Medio | Activar alertas automáticas en el pipeline CI/CD y monitoreo de errores en runtime (p. ej. Sentry) para reducir el tiempo de detección |
-| **Cobertura cero en `app_desktop.py`** y baja en `voice.py`, `multimedia.py`, `web.py` | Media | Alto | Crear suite de pruebas dedicada para la interfaz de escritorio (mocking de GUI) y los módulos con cobertura < 80 % antes del siguiente release |
-| **MTTD largo + sprints tempranos con alta densidad de defectos** (12,5/KLOC en Sprint 1): riesgo de deuda técnica encubierta en módulo de voz | Media | Alto | Auditoría de código enfocada en `nucleo.py`, `voice.py` y `main.py`; incrementar cobertura de esos módulos al 95 % |
-| **Eficacia de revisión baja (13,04 %)**: las revisiones de código no filtran defectos eficazmente | Alta | Medio | Formalizar checklist de code review (seguridad, manejo de excepciones, tipos de retorno); exigir ≥ 1 revisor externo por PR |
-| **Desviación de estimación del 19,61 %** (20 h extra): riesgo de subestimación en próximos proyectos con APIs externas | Media | Medio | Usar Three-Point / PERT como técnica estándar; añadir factor de ajuste ≥ 1,2 para módulos con integraciones de terceros |
-| **Funciones con CC ≥ 13** sin pruebas suficientes (`multimedia.py` 74,55 %, `web.py` 75 %) | Media | Medio | Exigir cobertura de rama (branch coverage) ≥ 85 % en funciones Rango C antes de merge a main |
+| DRE bajo (56 %): defectos graves escapan a producción | Alta | Alto | Ampliar pruebas de integración para los 7 defectos graves; añadir pruebas de regresión específicas para paths de error |
+| Cobertura insuficiente en `app_desktop.py` (49 %) y `skills/_compat.py` (54 %) | Alta | Alto | Crear suite de pruebas UI con pytest-qt o selenium; alcanzar mínimo 80 % en estos módulos antes del próximo sprint |
+| MTTD elevado (13.21 días): detección tardía de defectos | Media | Alto | Implementar monitoreo con alertas automáticas (Sentry/Datadog); aumentar frecuencia de revisiones de código |
+| Funciones con CC=16 en `gemini.py` y `tematicas.py` dificultan cambios futuros | Media | Medio | Incluir refactoring de top-10 CC en el backlog del siguiente sprint; agregar pruebas unitarias antes de refactorizar |
+| Desviación del 60 % en Sprint 5 (Interfaz y servidor): patrón de subestimación | Media | Medio | Usar estimación por tres puntos para módulos de UI/servidor; aplicar factor de ajuste histórico ≥ 1.5× |
+| Dependencia de APIs externas (Gemini, Groq, DeepSeek) sin mocks completos | Media | Alto | Verificar que `deepseek_ia.py` (62.92 %) y `gemini.py` (89.91 %) tengan mocks robustos para pruebas offline |
+| Índice de mantenibilidad moderado (66.35) con tendencia a deteriorarse | Baja | Medio | Establecer umbral mínimo de 65 en el pipeline CI; bloquear merge si el índice cae por debajo |
 
 ---
 
 ## Plan de mejora
 
-> Las acciones están ordenadas por **impacto en calidad / urgencia**.
+### Acción 1 — Elevar el DRE por encima del 80 % *(Prioridad: Crítica)*
+**Qué:** Diseñar y agregar **pruebas de integración** específicas para los 4 defectos graves que escaparon a producción, usando mocks de APIs externas y datos reales anonimizados.
+**Métricas que mejorará:** DRE (56 % → ≥ 80 %); defectos detectados en pruebas vs. producción (50 % → ≤ 20 %).
 
-### Acción 1 — Elevar la DRE mediante pruebas de integración para defectos graves 🔴
-**Prioridad:** Crítica | **Sprint objetivo:** Inmediato
+### Acción 2 — Aumentar cobertura en módulos críticos *(Prioridad: Alta)*
+**Qué:** Crear pruebas para `app_desktop.py` (+30 pp), `skills/_compat.py` (+26 pp), `voice.py` (+7 pp) y `deepseek_ia.py` (+17 pp), priorizando paths de error y flujos de voz.
+**Métricas que mejorará:** Cobertura total (89.23 % → ≥ 92 %); completitud funcional por módulo.
 
-- Crear casos de prueba específicos que reproduzcan los 7 defectos graves identificados (4 que escaparon a producción).
-- Integrar pruebas de flujo completo voz → procesamiento → respuesta en el pipeline CI.
-- **Métrica que mejora:** `DRE` (objetivo: de 52,17 % → ≥ 80 %) y `defectos_por_fase.produccion` (objetivo: reducir de 10 a ≤ 3 en el próximo ciclo).
+### Acción 3 — Refactorizar las 5 funciones con CC ≥ 14 *(Prioridad: Alta)*
+**Qué:** Aplicar *Extract Method* y patrones de diseño (*strategy*, tabla de despacho) en `completar_stream` (gemini.py), `_sintetizar`, `_pronostico`, `intentar` (apps_instaladas) y `completar_stream` (cerebro.py). Escribir pruebas unitarias antes de refactorizar.
+**Métricas que mejorará:** Complejidad ciclomática máxima (16 → ≤ 10); índice de mantenibilidad (66.35 → ≥ 70).
 
----
+### Acción 4 — Reducir el MTTD con monitoreo proactivo *(Prioridad: Media)*
+**Qué:** Integrar una herramienta de monitoreo de errores en tiempo real (ej. Sentry) en el contenedor Docker, configurando alertas para excepciones no capturadas y tiempos de respuesta de APIs.
+**Métricas que mejorará:** MTTD (317.13 h → objetivo ≤ 72 h); defectos detectados en producción (10 → ≤ 5 en el siguiente ciclo).
 
-### Acción 2 — Cubrir módulos críticos sin pruebas (`app_desktop.py`, `voice.py`, `multimedia.py`) 🔴
-**Prioridad:** Alta | **Sprint objetivo:** Próximo sprint
-
-- `app_desktop.py`: diseñar pruebas con mocking de la interfaz gráfica (p. ej. `pytest-qt` o mocks de `tkinter`).
-- `voice.py` (72,88 %), `skills/multimedia.py` (74,55 %), `skills/web.py` (75 %), `deepseek_ia.py` (75 %): añadir pruebas unitarias hasta alcanzar ≥ 85 % en cada archivo.
-- **Métrica que mejora:** `cobertura.total` (objetivo: de 87,87 % → ≥ 92 %) y `cobertura.por_archivo` para los 5 archivos críticos.
-
----
-
-### Acción 3 — Refactorizar las 10 funciones Rango C para mejorar mantenibilidad 🟠
-**Prioridad:** Alta | **Sprint objetivo:** Próximos 2 sprints
-
-- Comenzar por `_sintetizar` (CC=16) y `_pronostico` (CC=16) aplicando el principio de responsabilidad única.
-- Para las funciones `intentar` repetidas en múltiples skills: diseñar un patrón de despacho centralizado (p. ej. diccionario de handlers) reutilizable.
-- Verificar que la cobertura no retroceda tras la refactorización (gate en CI: cobertura ≥ 87 %).
-- **Métrica que mejora:** `complejidad.maxima` (objetivo: de 16 → ≤ 10), `mantenibilidad_promedio` (objetivo: de 68,56 → ≥ 75) y `porcentaje_A_B` (objetivo: de 94,63 % → ≥ 98 %).
-
----
-
-### Acción 4 — Formalizar el proceso de revisión de código para elevar la eficacia de revisión 🟠
-**Prioridad:** Media-Alta | **Sprint objetivo:** Implementar como proceso permanente desde ya
-
-- Crear un checklist de PR obligatorio: manejo de excepciones, tipado estático (`mypy`), cobertura de ramas, ausencia de lógica de negocio en la capa de presentación.
-- Exigir al menos un revisor diferente al autor para todo PR que toque módulos con CC ≥ 10 o cobertura < 85 %.
-- Registrar defectos encontrados en revisión para medir la mejora.
-- **Métrica que mejora:** `eficacia_revision.porcentaje` (objetivo: de 13,04 % → ≥ 30 %) y `defectos_por_fase.revision` (objetivo: capturar ≥ 7/23 defectos en revisión en el próximo ciclo).
-
----
-
-### Acción 5 — Reducir el MTTD con monitoreo activo en runtime 🟡
-**Prioridad:** Media | **Sprint objetivo:** Próximos 2 sprints
-
-- Integrar una herramienta de observabilidad (p. ej. Sentry, OpenTelemetry + Grafana) para capturar excepciones no controladas en producción en tiempo real.
-- Configurar alertas automáticas en GitHub Actions ante fallos de cualquier paso del pipeline.
-- Revisar los 9 `xfail` y convertir en issues con criterio de aceptación para el siguiente ciclo.
-- **Métrica que mejora:** `mttd_horas` (objetivo: de 334,65 h → ≤ 48 h), lo que a su vez mejorará el costo de corrección al detectar antes.
+### Acción 5 — Calibrar el modelo de estimación para módulos UI/servidor *(Prioridad: Media)*
+**Qué:** Documentar el factor de ajuste histórico de los sprints con mayor desviación (Sprint 1: +40 %, Sprint 5: +60 %) y aplicarlo explícitamente en la plantilla de estimación por tres puntos de futuros proyectos similares.
+**Métricas que mejorará:** Desviación de estimación (19.61 % → ≤ 10 %); precisión del valor *Pesimista* (P) en módulos de interfaz.
 
 ---
 
@@ -170,25 +129,29 @@ El **índice de mantenibilidad promedio de 68,56** (escala 0–100) se clasifica
 
 ### Comparativa de técnicas
 
-| Técnica | Estimado (h) | Real (h) | Error absoluto | Error % |
+| Técnica | Total estimado (h) | Horas reales (h) | Desviación absoluta | Error % |
 |---|---|---|---|---|
-| Juicio de expertos — Alumno | 102,0 | 122,0 | 20,0 h | 16,39 % |
-| Juicio de expertos — IA (Claude) | 119,0 | 122,0 | 3,0 h | 2,46 % |
-| **Juicio de expertos — Promedio** | **110,5** | **122,0** | **11,5 h** | **9,43 %** |
-| **Tres puntos (PERT)** | **114,68** | **122,0** | **7,32 h** | **6,00 %** |
-| Puntos de función | 146,38 | 122,0 | 24,38 h | 19,98 % |
-| Análoga | 195,8 | 122,0 | 73,8 h | 60,49 % |
+| Juicio de expertos — Alumno | 102.0 | 122.0 | −20.0 h | −16.4 % |
+| **Juicio de expertos — IA (Claude)** | **119.0** | **122.0** | **−3.0 h** | **−2.5 %** |
+| Juicio de expertos — Promedio | 110.5 | 122.0 | −11.5 h | −9.4 % |
+| Tres puntos (PERT) | 114.68 | 122.0 | −7.32 h | −6.0 % |
+| Puntos de función | 146.38 | 122.0 | +24.38 h | +20.0 % |
+| Analogía | 245.18 | 122.0 | +123.18 h | +100.9 % |
 
-### Técnica más cercana: **Tres Puntos / PERT** (error 6,00 %)
+### Análisis
 
-La estimación por **Tres Puntos PERT** fue la más precisa, con solo **7,32 horas de desviación** sobre las 122 reales. Esto se explica por varias razones:
+**La técnica que más se acercó a las horas reales fue el juicio experto de la IA (Claude), con apenas −3 horas de desviación (−2.5 %).** Esto se explica por tres razones concretas presentes en los datos:
 
-1. **Captura la asimetría del esfuerzo real**: al incorporar escenarios optimista (O), más probable (M) y pesimista (P), el PERT modela naturalmente la tendencia de los proyectos de software a desviarse hacia el exceso (todos los sprints se desviaron positivamente excepto los de corrección y calidad, que son más predecibles). La fórmula `(O + 4M + P) / 6` pondera el caso más probable sin ignorar los extremos.
+1. **El análisis de código como insumo:** A diferencia del alumno, que partió de una percepción subjetiva del esfuerzo, la IA estimó tomando como base la estructura real del código fuente, lo que le permitió anticipar con mayor precisión la complejidad de módulos como "Interfaz y servidor" (estimó 15 h vs. 10 h del alumno; real: 16 h) y "Núcleo de voz" (estimó 14 h; real: 14 h).
 
-2. **El rango del 95 % (104–125 h) contenía el valor real (122 h)**: esto valida estadísticamente el modelo; el valor real cayó en el percentil ~86 del intervalo estimado, coherente con un proyecto que sistemáticamente subestimó en sus sprints tempranos.
+2. **La estimación por tres puntos (PERT) fue la segunda más precisa** (−6.0 %), lo cual es esperable: al incorporar escenarios optimista, modal y pesimista, absorbe mejor la incertidumbre inherente a un proyecto con APIs externas volátiles. Su intervalo del 95 % (104–125 h) **sí contenía las 122 horas reales**, lo que demuestra que es la técnica más robusta para planificación de riesgos.
 
-3. **Contraste con la estimación análoga**: la técnica análoga sobreestimó un 60 % porque el factor de ajuste (+10 %) aplicado sobre el proyecto de referencia Easy Learning fue insuficiente para capturar la diferencia cualitativa real entre un CRUD C#/MySQL y un sistema de voz con múltiples LLMs externos; el factor real habría sido cercado a 1,7× en SLOC y complejidad.
+3. **La analogía falló por escala:** El proyecto de referencia (*Easy Learning*, 1 800 SLOC, C#/CRUD) no es comparable con Azmuth (5 015 SLOC, Python, integración de voz + múltiples LLMs). El factor de ajuste de solo +10 % fue insuficiente para capturar la complejidad cualitativa adicional, resultando en una sobreestimación del 100.9 %.
 
-4. **El juicio de la IA (Claude) fue excepcionalmente preciso** (2,46 % de error), pero se trata de un único experto con visibilidad del código fuente; en contextos reales sin esa visibilidad, el PERT es la técnica reproducible y robusta recomendada para proyectos con integraciones externas de alta incertidumbre como Azmuth.
+4. **Los puntos de función sobreestimaron (+20 %)** probablemente porque la productividad de 0.45 h/PF utilizada fue conservadora respecto al ritmo real del equipo (que promedió ~1.5 h/punto de historia), y porque los factores de ajuste VAF (1.07) no capturaron adecuadamente el overhead de integración de múltiples APIs de IA.
 
-> **Recomendación para futuros proyectos:** usar Three-Point PERT como técnica base, complementada con juicio experto para validar los valores M y P de módulos con APIs de terceros, donde la incertidumbre tiende a ser subestimada sistemáticamente.
+> **Recomendación:** Para proyectos futuros similares, combinar el **juicio experto basado en análisis de código** con la **estimación por tres puntos** como técnica de validación, usando la analogía solo como cota inferior de sanidad (*sanity check*), no como estimación principal.
+
+---
+
+*Auditoría elaborada con base exclusiva en los datos del pipeline proporcionados. Ninguna cifra ha sido interpolada fuera de los valores registrados.*
