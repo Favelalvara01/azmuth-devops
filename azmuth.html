@@ -582,7 +582,9 @@
         .mini-core.estado-escuchando::after { border-color: #22d3ee; animation: onda-sale 1.4s ease-out infinite; }
         .mini-core.estado-ejecutando::after { border-color: #fb923c; animation: onda-voz .8s ease-out infinite; }
         .pensando { align-items: center; }
-        .pensando em { font-style: normal; font-size: 12px; margin-left: 6px; color: #c084fc; letter-spacing: .5px;
+        /* Texto solo para lectores de pantalla (accesibilidad, DEF-027) */
+        .solo-lector { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        .pensando em { font-style: normal; font-size: 12px; margin-left: 6px; letter-spacing: .5px;
             background: linear-gradient(90deg, #c084fc, #f0abfc, #c084fc); background-size: 200% 100%;
             -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo-titulo 1.6s linear infinite; }
         .msg.assistant.llegando { animation: aparece-msg .35s ease-out; }
@@ -883,10 +885,12 @@
                 </div>
                 <div class="caja-entrada">
                     <button class="btn-adjuntar" id="btnAdjuntar" onclick="elegirFoto()" title="Adjuntar foto (también puede pegarla o arrastrarla)" data-i18n-title="adjuntar">📎</button>
-                    <textarea id="textoEntrada" rows="1" placeholder="Escríbale a Azmuth…" data-i18n-ph="placeholder"></textarea>
+                    <label for="textoEntrada" class="solo-lector">Mensaje para Azmuth</label>
+                    <textarea id="textoEntrada" aria-label="Mensaje para Azmuth" rows="1" placeholder="Escríbale a Azmuth…" data-i18n-ph="placeholder"></textarea>
                     <button id="btnEnviar" onclick="enviar()" title="Enviar (Enter)">➤</button>
                 </div>
-                <input type="file" id="archivoFoto" accept="image/*" hidden>
+                <label for="archivoFoto" class="solo-lector">Adjuntar foto</label>
+                <input type="file" id="archivoFoto" accept="image/*" aria-label="Adjuntar foto" hidden>
                 <div class="ayuda-entrada" data-i18n="ayudaEntrada">Enter para enviar · Shift+Enter nueva línea · También puede hablarle con la palabra clave</div>
             </div>
         </div>
@@ -1716,7 +1720,7 @@
                 bloques.push('<div class="bloque-codigo"><div class="cab"><span>' + (lang || 'código') +
                     '</span><button class="btn-copiar" onclick="copiarCodigo(this)">Copiar</button></div><pre><code>' +
                     codigo.replace(/\n$/, '') + '</code></pre></div>');
-                return '\u0000' + (bloques.length - 1) + '\u0000';
+                return '\uE000' + (bloques.length - 1) + '\uE000';
             });
             const lineas = t.split('\n');
             let html = '', parrafo = [], lista = null, tabla = [];
@@ -1735,7 +1739,7 @@
             for (const linea of lineas) {
                 const l = linea.trimEnd();
                 let m;
-                if (/^\u0000\d+\u0000$/.test(l.trim())) { cerrarParrafo(); cerrarLista(); cerrarTabla(); html += l.trim(); continue; }
+                if (/^\uE000\d+\uE000$/.test(l.trim())) { cerrarParrafo(); cerrarLista(); cerrarTabla(); html += l.trim(); continue; }
                 if (/^\s*\|.*\|\s*$/.test(l)) { cerrarParrafo(); cerrarLista(); tabla.push(l.trim()); continue; } else cerrarTabla();
                 if ((m = l.match(/^(#{1,3})\s+(.*)/))) { cerrarParrafo(); cerrarLista(); html += '<h3>' + enLinea(m[2]) + '</h3>'; continue; }
                 if ((m = l.match(/^\s*[-*+]\s+(.*)/))) { cerrarParrafo(); if (lista !== 'ul') { cerrarLista(); html += '<ul>'; lista = 'ul'; } html += '<li>' + enLinea(m[1]) + '</li>'; continue; }
@@ -1744,7 +1748,7 @@
                 cerrarLista(); parrafo.push(l);
             }
             cerrarParrafo(); cerrarLista(); cerrarTabla();
-            return html.replace(/\u0000(\d+)\u0000/g, (m, i) => bloques[+i]);
+            return html.replace(/\uE000(\d+)\uE000/g, (m, i) => bloques[+i]);
         }
 
         function copiarCodigo(boton) {

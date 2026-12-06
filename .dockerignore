@@ -11,3 +11,7 @@ __pycache__
 reports
 *.bat
 *.vbs
+
+# Datos personales y evidencias: nunca entran a la imagen (DEF-026)
+datos/
+calidad/

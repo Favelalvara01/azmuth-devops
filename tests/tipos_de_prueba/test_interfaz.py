@@ -101,3 +101,13 @@ def test_ci_06_elementos_clave_de_la_interfaz(cliente):
     for elemento in ('id="textoEntrada"', 'id="btnEnviar"', 'id="listaChats"', 'id="consoleLog"',
                      "cambiarModo('escritorio')", "cambiarModo('voz')", "alternarIdioma()"):
         assert elemento in html, elemento
+
+
+def test_ci_07_campos_con_etiqueta_y_sin_caracteres_de_control(cliente):
+    """CI-07 (DEF-027, SonarQube Web:InputWithoutLabelCheck y javascript:S6324): la caja
+    del chat y el selector de foto tienen etiqueta para lectores de pantalla, y el
+    Markdown no usa caracteres de control como marcador de bloques de código."""
+    html = cliente.get("/").text
+    for campo in ("textoEntrada", "archivoFoto"):
+        assert f'<label for="{campo}"' in html, campo
+    assert "\\u0000" not in html and "\x00" not in html

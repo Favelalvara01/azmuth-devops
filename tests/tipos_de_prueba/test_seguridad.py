@@ -272,3 +272,17 @@ def test_cs_23_comando_y_cuerpo_con_tamano_maximo(monkeypatch):
     r = cliente.post("/chats/1/mensajes", content=b'{"texto": "' + b"x" * 2000 + b'"}',
                      headers={"Content-Type": "application/json"})
     assert r.status_code == 413
+
+
+def test_cs_24_imagen_docker_sin_root_ni_copia_recursiva():
+    """CS-24 (DEF-026, SonarQube docker:S6470/S6471): el Dockerfile no copia toda la
+    carpeta (fotos y fondo de datos/ quedarían en la imagen) y no corre como root."""
+    ruta = os.path.join(RAIZ, "Dockerfile")
+    if not os.path.exists(ruta):
+        pytest.skip("Dentro del contenedor no se copia el Dockerfile")
+    lineas = [linea.split() for linea in open(ruta, encoding="utf-8") if linea.strip() and not linea.startswith("#")]
+    copias = [linea for linea in lineas if linea[0] in ("COPY", "ADD")]
+    assert copias and all(c[1] not in (".", "./", "*") for c in copias), "copia recursiva de todo el contexto"
+    assert all("datos" not in " ".join(c) for c in copias)
+    usuarios = [linea[1] for linea in lineas if linea[0] == "USER"]
+    assert usuarios and usuarios[-1] not in ("root", "0")
