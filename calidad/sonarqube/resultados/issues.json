@@ -1,0 +1,654 @@
+{
+  "total": 25,
+  "facetas": [
+    {
+      "property": "severities",
+      "values": [
+        {
+          "val": "MAJOR",
+          "count": 19
+        },
+        {
+          "val": "MINOR",
+          "count": 4
+        },
+        {
+          "val": "BLOCKER",
+          "count": 1
+        },
+        {
+          "val": "CRITICAL",
+          "count": 1
+        },
+        {
+          "val": "INFO",
+          "count": 0
+        }
+      ]
+    },
+    {
+      "property": "types",
+      "values": [
+        {
+          "val": "CODE_SMELL",
+          "count": 16
+        },
+        {
+          "val": "BUG",
+          "count": 7
+        },
+        {
+          "val": "VULNERABILITY",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "property": "impactSeverities",
+      "values": [
+        {
+          "val": "HIGH",
+          "count": 1
+        },
+        {
+          "val": "MEDIUM",
+          "count": 22
+        },
+        {
+          "val": "LOW",
+          "count": 4
+        },
+        {
+          "val": "INFO",
+          "count": 0
+        },
+        {
+          "val": "BLOCKER",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "property": "rules",
+      "values": [
+        {
+          "val": "python:S8786",
+          "count": 10
+        },
+        {
+          "val": "javascript:S6324",
+          "count": 4
+        },
+        {
+          "val": "javascript:S7773",
+          "count": 3
+        },
+        {
+          "val": "Web:InputWithoutLabelCheck",
+          "count": 2
+        },
+        {
+          "val": "javascript:S8786",
+          "count": 2
+        },
+        {
+          "val": "python:S1845",
+          "count": 1
+        },
+        {
+          "val": "css:S4656",
+          "count": 1
+        },
+        {
+          "val": "docker:S6470",
+          "count": 1
+        },
+        {
+          "val": "docker:S6471",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "key": "e3438b65-342e-4403-96ad-f669650d28ec",
+      "rule": "css:S4656",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "azmuth:azmuth.html",
+      "line": 585,
+      "message": "Duplicate property \"color\"",
+      "effort": "1min",
+      "tags": [],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "0d827caf-34b4-4b4d-884f-6ae31ad033d1",
+      "rule": "Web:InputWithoutLabelCheck",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "azmuth:azmuth.html",
+      "line": 889,
+      "message": "Associate a valid label to this input field.",
+      "effort": "5min",
+      "tags": [
+        "accessibility",
+        "wcag2-a"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "CONSISTENT"
+    },
+    {
+      "key": "802f367e-0641-4719-9092-152f2ac29fd0",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:azmuth.html",
+      "line": 2134,
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "effort": "2min",
+      "tags": [
+        "convention",
+        "es2015",
+        "editable-source"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        },
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "CONSISTENT"
+    },
+    {
+      "key": "9d9fa366-98ee-439b-9e42-569f207a159b",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:azmuth.html",
+      "line": 2333,
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "effort": "2min",
+      "tags": [
+        "convention",
+        "es2015",
+        "editable-source"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        },
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "CONSISTENT"
+    },
+    {
+      "key": "135664d6-710c-4cf6-b21b-bbbfc6b526e9",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:azmuth.html",
+      "line": 2334,
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "effort": "2min",
+      "tags": [
+        "convention",
+        "es2015",
+        "editable-source"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        },
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "CONSISTENT"
+    },
+    {
+      "key": "301a61ce-f437-4c73-a052-0dfa277cf779",
+      "rule": "Web:InputWithoutLabelCheck",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "azmuth:azmuth.html",
+      "line": 886,
+      "message": "Associate a valid label to this input field.",
+      "effort": "5min",
+      "tags": [
+        "accessibility",
+        "wcag2-a"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "CONSISTENT"
+    },
+    {
+      "key": "4363627b-d399-494d-bfe0-071784ccf97a",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:azmuth.html",
+      "line": 1709,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "98d6c24c-c942-4633-8a7a-15ea2afb56c4",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:azmuth.html",
+      "line": 1715,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "3cbc0fbb-8f6b-4ea9-91f4-881339db0714",
+      "rule": "javascript:S6324",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "azmuth:azmuth.html",
+      "line": 1738,
+      "message": "Remove this control character.",
+      "effort": "5min",
+      "tags": [
+        "regex",
+        "type-dependent"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "439ad703-ad59-40a1-ac2c-be85324a836d",
+      "rule": "javascript:S6324",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "azmuth:azmuth.html",
+      "line": 1738,
+      "message": "Remove this control character.",
+      "effort": "5min",
+      "tags": [
+        "regex",
+        "type-dependent"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "ca1495de-4435-45f7-9cb8-383560bf7942",
+      "rule": "javascript:S6324",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "azmuth:azmuth.html",
+      "line": 1747,
+      "message": "Remove this control character.",
+      "effort": "5min",
+      "tags": [
+        "regex",
+        "type-dependent"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "fc597276-a9b3-4520-9e97-b4c9c96a3881",
+      "rule": "javascript:S6324",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "azmuth:azmuth.html",
+      "line": 1747,
+      "message": "Remove this control character.",
+      "effort": "5min",
+      "tags": [
+        "regex",
+        "type-dependent"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "7ad2d333-d928-4afb-9a53-9a6c405871ce",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/apps_instaladas.py",
+      "line": 35,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "81eaed2c-e055-40ea-bba5-77225432786f",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/apps_instaladas.py",
+      "line": 36,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "ba922aae-021e-4c50-ac0f-8a602e3f120a",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/apps_instaladas.py",
+      "line": 37,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "c06d999a-90e3-4bbc-a2d0-495ce189bf88",
+      "rule": "docker:S6471",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "component": "azmuth:Dockerfile",
+      "line": 3,
+      "message": "The \"python\" image runs with \"root\" as the default user. Make sure it is safe here.",
+      "effort": "15min",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "b92fbb97-c7e5-456a-85f7-06fadfad5d48",
+      "rule": "docker:S6470",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "component": "azmuth:Dockerfile",
+      "line": 13,
+      "message": "Copying recursively might inadvertently add sensitive data to the container. Make sure it is safe here.",
+      "effort": "20min",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "e6e0ebb8-ee0a-4f1c-8141-3d48fa2dc066",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:cerebro.py",
+      "line": 55,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "e44747e2-ac98-4bc1-a5c9-bf84c308dadd",
+      "rule": "python:S1845",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "component": "azmuth:main.py",
+      "line": 57,
+      "message": "Rename method \"SAMPLE_RATE\" to prevent any misunderstanding/clash with field \"sample_rate\" defined on line 39",
+      "effort": "10min",
+      "tags": [
+        "convention",
+        "confusing"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "cleanCodeAttributeCategory": "CONSISTENT"
+    },
+    {
+      "key": "a1fd9d71-8cff-4958-a3fc-58da889ab7fe",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/contactos.py",
+      "line": 64,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "78ed25d3-8e04-480e-aad8-dfe259c55b0f",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/memoria.py",
+      "line": 91,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "a3cdfd9e-75f3-4bdd-9210-cc5d3893b7f9",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/notas.py",
+      "line": 24,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "b1dfcf98-c389-4e16-9f70-5250c7edde3e",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/recordatorios.py",
+      "line": 107,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "6afd62ff-53c5-401d-a19f-b0fef527abdb",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/web.py",
+      "line": 100,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    },
+    {
+      "key": "4f86f069-f6c0-41cd-811f-090651163954",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "component": "azmuth:skills/web.py",
+      "line": 140,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "cleanCodeAttributeCategory": "INTENTIONAL"
+    }
+  ]
+}

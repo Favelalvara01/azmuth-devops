@@ -1,0 +1,84 @@
+{
+  "name": "Azmuth",
+  "conditions": [
+    {
+      "id": "d496c5fc-3db6-4e3a-b3f6-d234a5b84049",
+      "metric": "new_coverage",
+      "op": "LT",
+      "error": "80",
+      "isCaycCondition": true
+    },
+    {
+      "id": "5dad7cea-f926-4c77-9fa6-d2b59166faa6",
+      "metric": "new_duplicated_lines_density",
+      "op": "GT",
+      "error": "3",
+      "isCaycCondition": true
+    },
+    {
+      "id": "4eb58831-204c-459d-ab5a-f6488b7a77c7",
+      "metric": "new_security_hotspots_reviewed",
+      "op": "LT",
+      "error": "100",
+      "isCaycCondition": true
+    },
+    {
+      "id": "eecbf6ad-81b2-4fd0-ba4d-fe48bc4e45ee",
+      "metric": "new_violations",
+      "op": "GT",
+      "error": "0",
+      "isCaycCondition": true
+    },
+    {
+      "id": "f6d9d9b6-60a7-441f-bee1-d024a73ab4fa",
+      "metric": "coverage",
+      "op": "LT",
+      "error": "80",
+      "isCaycCondition": false
+    },
+    {
+      "id": "c60ff2de-9a49-4dc5-be5b-1fccfdbb0007",
+      "metric": "duplicated_lines_density",
+      "op": "GT",
+      "error": "3",
+      "isCaycCondition": false
+    },
+    {
+      "id": "823bffd1-35c7-4fc7-8204-02a40fb03924",
+      "metric": "reliability_rating",
+      "op": "GT",
+      "error": "1",
+      "isCaycCondition": false
+    },
+    {
+      "id": "44581ce3-9c15-478e-a450-e25a6c8abc59",
+      "metric": "security_rating",
+      "op": "GT",
+      "error": "1",
+      "isCaycCondition": false
+    },
+    {
+      "id": "2bd223b5-513f-4a04-99c4-b3369ec90847",
+      "metric": "sqale_rating",
+      "op": "GT",
+      "error": "1",
+      "isCaycCondition": false
+    }
+  ],
+  "isBuiltIn": false,
+  "actions": {
+    "rename": true,
+    "setAsDefault": true,
+    "copy": true,
+    "associateProjects": true,
+    "delete": true,
+    "manageConditions": true,
+    "delegate": true,
+    "manageAiCodeAssurance": false
+  },
+  "caycStatus": "over-compliant",
+  "isDefault": false,
+  "hasStandardConditions": true,
+  "hasMQRConditions": false,
+  "isAiCodeSupported": false
+}

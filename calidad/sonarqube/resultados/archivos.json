@@ -1,0 +1,338 @@
+[
+  {
+    "archivo": "azmuth.html",
+    "bugs": "7",
+    "code_smells": "5",
+    "complexity": "1",
+    "ncloc": "2229"
+  },
+  {
+    "archivo": "servidor.py",
+    "cognitive_complexity": "59",
+    "complexity": "87",
+    "coverage": "97.5",
+    "ncloc": "622"
+  },
+  {
+    "archivo": "tematicas.py",
+    "cognitive_complexity": "107",
+    "complexity": "101",
+    "coverage": "97.8",
+    "ncloc": "351"
+  },
+  {
+    "archivo": "main.py",
+    "code_smells": "1",
+    "cognitive_complexity": "72",
+    "complexity": "79",
+    "coverage": "90.5",
+    "ncloc": "338"
+  },
+  {
+    "archivo": "cerebro.py",
+    "code_smells": "1",
+    "cognitive_complexity": "109",
+    "complexity": "98",
+    "coverage": "83.1",
+    "duplicated_lines_density": "4.8",
+    "ncloc": "313"
+  },
+  {
+    "archivo": "skills/apps_instaladas.py",
+    "code_smells": "3",
+    "cognitive_complexity": "63",
+    "complexity": "64",
+    "coverage": "84.1",
+    "ncloc": "201"
+  },
+  {
+    "archivo": "skills/aplicaciones.py",
+    "cognitive_complexity": "29",
+    "complexity": "35",
+    "coverage": "89.0",
+    "ncloc": "176"
+  },
+  {
+    "archivo": "skills/habitos.py",
+    "cognitive_complexity": "31",
+    "complexity": "26",
+    "coverage": "85.6",
+    "ncloc": "153"
+  },
+  {
+    "archivo": "skills/recordatorios.py",
+    "code_smells": "1",
+    "cognitive_complexity": "64",
+    "complexity": "38",
+    "coverage": "95.0",
+    "ncloc": "142"
+  },
+  {
+    "archivo": "skills/tiempo.py",
+    "cognitive_complexity": "45",
+    "complexity": "41",
+    "coverage": "94.5",
+    "ncloc": "137"
+  },
+  {
+    "archivo": "chats.py",
+    "cognitive_complexity": "37",
+    "complexity": "51",
+    "coverage": "97.3",
+    "ncloc": "122"
+  },
+  {
+    "archivo": "gemini.py",
+    "cognitive_complexity": "51",
+    "complexity": "49",
+    "coverage": "89.9",
+    "ncloc": "118"
+  },
+  {
+    "archivo": "skills/ayuda.py",
+    "cognitive_complexity": "8",
+    "complexity": "5",
+    "coverage": "100.0",
+    "ncloc": "115"
+  },
+  {
+    "archivo": "skills/web.py",
+    "code_smells": "2",
+    "cognitive_complexity": "44",
+    "complexity": "31",
+    "coverage": "75.0",
+    "ncloc": "115"
+  },
+  {
+    "archivo": "basedatos.py",
+    "cognitive_complexity": "2",
+    "complexity": "5",
+    "coverage": "100.0",
+    "ncloc": "112"
+  },
+  {
+    "archivo": "app_desktop.py",
+    "cognitive_complexity": "13",
+    "complexity": "13",
+    "coverage": "49.4",
+    "ncloc": "110"
+  },
+  {
+    "archivo": "groq_ia.py",
+    "cognitive_complexity": "32",
+    "complexity": "37",
+    "coverage": "94.8",
+    "ncloc": "102"
+  },
+  {
+    "archivo": "seguridad.py",
+    "cognitive_complexity": "21",
+    "complexity": "38",
+    "coverage": "93.4",
+    "ncloc": "100"
+  },
+  {
+    "archivo": "deepseek_ia.py",
+    "cognitive_complexity": "34",
+    "complexity": "38",
+    "coverage": "62.9",
+    "ncloc": "98"
+  },
+  {
+    "archivo": "estado.py",
+    "cognitive_complexity": "16",
+    "complexity": "19",
+    "coverage": "80.0",
+    "ncloc": "91"
+  },
+  {
+    "archivo": "skills/temas.py",
+    "cognitive_complexity": "9",
+    "complexity": "12",
+    "coverage": "97.4",
+    "ncloc": "91"
+  },
+  {
+    "archivo": "acciones_remotas.py",
+    "cognitive_complexity": "5",
+    "complexity": "14",
+    "coverage": "100.0",
+    "ncloc": "88"
+  },
+  {
+    "archivo": "interfaz.py",
+    "cognitive_complexity": "29",
+    "complexity": "28",
+    "coverage": "98.2",
+    "ncloc": "73"
+  },
+  {
+    "archivo": "adjuntos.py",
+    "cognitive_complexity": "19",
+    "complexity": "17",
+    "coverage": "92.6",
+    "ncloc": "68"
+  },
+  {
+    "archivo": "voice.py",
+    "cognitive_complexity": "10",
+    "complexity": "10",
+    "coverage": "72.9",
+    "ncloc": "66"
+  },
+  {
+    "archivo": "skills/memoria.py",
+    "code_smells": "1",
+    "cognitive_complexity": "22",
+    "complexity": "19",
+    "coverage": "94.7",
+    "ncloc": "63"
+  },
+  {
+    "archivo": "monitoreo.py",
+    "cognitive_complexity": "7",
+    "complexity": "10",
+    "coverage": "88.9",
+    "ncloc": "62"
+  },
+  {
+    "archivo": "skills/pestanas.py",
+    "cognitive_complexity": "21",
+    "complexity": "16",
+    "coverage": "88.1",
+    "ncloc": "59"
+  },
+  {
+    "archivo": "skills/ingles.py",
+    "cognitive_complexity": "4",
+    "complexity": "4",
+    "coverage": "100.0",
+    "ncloc": "55"
+  },
+  {
+    "archivo": "skills/multimedia.py",
+    "cognitive_complexity": "21",
+    "complexity": "18",
+    "coverage": "74.5",
+    "ncloc": "55"
+  },
+  {
+    "archivo": "skills/__init__.py",
+    "cognitive_complexity": "23",
+    "complexity": "19",
+    "coverage": "95.8",
+    "ncloc": "54"
+  },
+  {
+    "archivo": "skills/pantalla.py",
+    "cognitive_complexity": "6",
+    "complexity": "9",
+    "coverage": "89.5",
+    "ncloc": "52"
+  },
+  {
+    "archivo": "skills/contactos.py",
+    "code_smells": "1",
+    "cognitive_complexity": "10",
+    "complexity": "11",
+    "coverage": "97.4",
+    "ncloc": "50"
+  },
+  {
+    "archivo": "nucleo.py",
+    "cognitive_complexity": "18",
+    "complexity": "16",
+    "coverage": "97.9",
+    "ncloc": "50"
+  },
+  {
+    "archivo": "confirmaciones.py",
+    "cognitive_complexity": "8",
+    "complexity": "16",
+    "coverage": "100.0",
+    "ncloc": "49"
+  },
+  {
+    "archivo": "config.py",
+    "cognitive_complexity": "14",
+    "complexity": "16",
+    "coverage": "93.3",
+    "ncloc": "46"
+  },
+  {
+    "archivo": "idioma.py",
+    "cognitive_complexity": "9",
+    "complexity": "14",
+    "coverage": "89.5",
+    "ncloc": "42"
+  },
+  {
+    "archivo": "notificaciones.py",
+    "cognitive_complexity": "2",
+    "complexity": "4",
+    "coverage": "100.0",
+    "ncloc": "40"
+  },
+  {
+    "archivo": "skills/idiomas.py",
+    "cognitive_complexity": "12",
+    "complexity": "15",
+    "coverage": "89.3",
+    "ncloc": "37"
+  },
+  {
+    "archivo": "skills/notas.py",
+    "code_smells": "1",
+    "cognitive_complexity": "8",
+    "complexity": "7",
+    "coverage": "100.0",
+    "ncloc": "32"
+  },
+  {
+    "archivo": "skills/perfil.py",
+    "cognitive_complexity": "7",
+    "complexity": "8",
+    "coverage": "82.6",
+    "ncloc": "27"
+  },
+  {
+    "archivo": "skills/modos.py",
+    "cognitive_complexity": "7",
+    "complexity": "6",
+    "coverage": "94.7",
+    "ncloc": "19"
+  },
+  {
+    "archivo": "sse.py",
+    "cognitive_complexity": "9",
+    "complexity": "6",
+    "coverage": "100.0",
+    "ncloc": "14"
+  },
+  {
+    "archivo": "skills/_compat.py",
+    "cognitive_complexity": "1",
+    "complexity": "4",
+    "coverage": "53.8",
+    "ncloc": "13"
+  },
+  {
+    "archivo": "Dockerfile",
+    "ncloc": "11",
+    "vulnerabilities": "2"
+  },
+  {
+    "archivo": "skills/sistema.py",
+    "cognitive_complexity": "1",
+    "complexity": "2",
+    "coverage": "100.0",
+    "ncloc": "8"
+  },
+  {
+    "archivo": "rutas.py",
+    "cognitive_complexity": "1",
+    "complexity": "1",
+    "coverage": "100.0",
+    "ncloc": "7"
+  }
+]
