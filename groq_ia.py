@@ -12,6 +12,7 @@ import time
 import requests
 
 import config
+import sse
 
 _BASE = "https://api.groq.com/openai/v1"
 _RESPALDOS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.1-8b-instant")
@@ -59,10 +60,13 @@ def modelos_disponibles() -> list:
     return [i for i in ids if not any(x in i.lower() for x in _NO_CHAT)]
 
 
-def _pedir(modelo, cuerpo):
+def _pedir(modelo, cuerpo, stream=False):
     datos = dict(cuerpo, model=modelo)
     if modelo.startswith("openai/gpt-oss"):
         datos["reasoning_effort"] = "low"  # razonar poco = responder más rápido
+    if stream:
+        datos["stream"] = True
+        return requests.post(f"{_BASE}/chat/completions", json=datos, headers=_headers(), timeout=_TIMEOUT, stream=True)
     return requests.post(f"{_BASE}/chat/completions", json=datos, headers=_headers(), timeout=_TIMEOUT)
 
 
@@ -102,6 +106,30 @@ def completar(system: str, mensajes: list, max_tokens: int = 800) -> str:
         _modelo_que_funciona = None
         candidatos = modelos_disponibles()
     raise ErrorGroq(f"ningún modelo de Groq respondió ({_detalle(ultimo) if ultimo is not None else 'sin respuesta'})")
+
+
+def completar_stream(system: str, mensajes: list, max_tokens: int = 800):
+    """Igual que completar(), pero va entregando el texto por pedacitos (chat en tiempo real).
+    Si el modelo no responde bien, cae a completar(), que ya sabe probar los de respaldo."""
+    global _modelo_que_funciona
+    modelo = _modelo_que_funciona or config.GROQ_MODELO or _RESPALDOS[0]
+    cuerpo = convertir(system, mensajes, max_tokens)
+    try:
+        r = _pedir(modelo, cuerpo, stream=True)
+    except requests.RequestException:
+        r = None
+    if r is None or r.status_code != 200:
+        if r is not None:
+            _revisar_error(r)  # límite o clave mala: no tiene caso reintentar aquí
+        yield completar(system, mensajes, max_tokens)
+        return
+    inicio = time.time()
+    _modelo_que_funciona = modelo
+    for datos in sse.eventos(r):
+        pedazo = ((datos.get("choices") or [{}])[0].get("delta") or {}).get("content")
+        if pedazo:
+            yield pedazo
+    _avisar(f"⚡ Groq ({modelo}) respondió en tiempo real en {time.time() - inicio:.1f} s")
 
 
 def _avisar(texto: str):

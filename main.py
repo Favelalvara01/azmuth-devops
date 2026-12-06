@@ -163,8 +163,8 @@ def frames_a_wav(frames, sample_rate=16000) -> io.BytesIO:
     return wav_buffer
 
 
-def _grabar_frase(sample_rate=16000, chunk_size=1024):
-    detector = DetectorVoz(_UMBRAL_VOZ, sample_rate=sample_rate, chunk_size=chunk_size)
+def _grabar_frase(sample_rate=16000, chunk_size=1024, max_espera=200):
+    detector = DetectorVoz(_UMBRAL_VOZ, max_espera=max_espera, sample_rate=sample_rate, chunk_size=chunk_size)
     with sd.InputStream(samplerate=sample_rate, channels=1, dtype='int16') as stream:
         while True:
             audio_chunk, _ = stream.read(chunk_size)
@@ -375,6 +375,60 @@ def atender(texto: str, reconocedor, microfono) -> bool:
     return True
 
 
+# ---------------------------------------------------------- conversación continua
+# Después de responder, Azmuth sigue escuchando unos segundos SIN la palabra
+# clave, para platicar de corrido ("omnitrix, ¿qué es DevOps?" → "¿y para qué
+# sirve?" → "dame un ejemplo"). Si no se oye nada, regresa a esperar la
+# palabra clave. Se prende/apaga en Personalizar → Comportamiento.
+SEGUIR_ESCUCHANDO_SEG = 7
+MAX_TURNOS_SEGUIDOS = 8
+_RE_DESPEDIDA = re.compile(
+    r"^(?:(?:gracias|muchas gracias|ok|okay|listo|ya|bueno)[ ,.]*)*"
+    r"(?:es todo|eso es todo|ya es todo|eso ser[ií]a todo|nada m[aá]s|ya est[aá]|terminamos|"
+    r"gracias|muchas gracias|that'?s all|that is all|nothing else|stop listening|thanks?|thank you)"
+    r"[ .!,]*(?:azmuth)?[ .!]*$",
+    re.IGNORECASE)
+
+
+def es_despedida(texto: str) -> bool:
+    """"Gracias, es todo" / "nada más" / "that's all": termina la conversación."""
+    return bool(_RE_DESPEDIDA.search((texto or "").strip()))
+
+
+def _conversacion_continua_activa() -> bool:
+    try:
+        import interfaz
+        return interfaz.conversacion_continua()
+    except Exception:
+        return False
+
+
+def seguir_conversacion(reconocedor, microfono, grabar=None):
+    """Escucha la siguiente frase sin palabra clave mientras el usuario siga hablando."""
+    if not _conversacion_continua_activa():
+        return 0
+    cuadros = int(SEGUIR_ESCUCHANDO_SEG * 16000 / 1024)
+    turnos = 0
+    while turnos < MAX_TURNOS_SEGUIDOS:
+        estado.set_estado("escuchando", idioma.t("Le sigo escuchando...", "Still listening..."))
+        texto = escuchar(reconocedor, microfono, grabar=grabar or (lambda: _grabar_frase(max_espera=cuadros)))
+        if not texto:
+            break
+        resto = extraer_comando(texto)     # por si de todos modos dijo la palabra clave
+        if resto is not None:
+            texto = resto
+        if len(texto.strip()) <= 1:
+            continue
+        if es_despedida(texto):
+            voice.hablar(idioma.t("A sus órdenes.", "Anytime."))
+            break
+        turnos += 1
+        procesar_comando(texto)
+        _esperar_confirmacion(reconocedor, microfono)
+    estado.set_estado("reposo")
+    return turnos
+
+
 def iniciar():
     global _UMBRAL_VOZ
     reconocedor = sr.Recognizer()
@@ -404,7 +458,8 @@ def iniciar():
                 _revisar_sugerencia_pendiente(reconocedor, microfono)
                 continue
 
-            atender(texto, reconocedor, microfono)
+            if atender(texto, reconocedor, microfono):
+                seguir_conversacion(reconocedor, microfono)
 
         except SystemExit:
             raise

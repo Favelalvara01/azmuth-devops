@@ -224,6 +224,7 @@ def test_error_en_recordatorios_queda_en_el_log(m, monkeypatch, log_temporal):
 
 
 def test_iniciar_recorre_el_bucle(m, monkeypatch):
+    monkeypatch.setattr(m, "_conversacion_continua_activa", lambda: False)  # el modo continuo se prueba aparte
     monkeypatch.setattr(m, "calibrar_umbral", lambda: 123)
     monkeypatch.setattr(m.threading, "Thread", mock.MagicMock())
     frases = iter([None, f"{CLAVE} abre paint", "algo", RuntimeError("falla"), SystemExit()])
@@ -248,3 +249,79 @@ def test_microfono_compatible():
     mic = main.SoundDeviceMicrophone()
     with mic as mm:
         assert (mm.CHUNK, mm.SAMPLE_RATE, mm.SAMPLE_WIDTH) == (1024, 16000, 2)
+
+
+# ---------- Conversación continua (sin repetir la palabra clave) ----------
+def _frases(*lista):
+    it = iter(lista)
+    return lambda *a, **k: next(it, None)
+
+
+def test_conversacion_continua_sigue_sin_palabra_clave(m, monkeypatch):
+    monkeypatch.setattr(m, "_conversacion_continua_activa", lambda: True)
+    monkeypatch.setattr(m, "escuchar", _frases("¿y para qué sirve?", "dame un ejemplo", None))
+    procesar = mock.MagicMock()
+    monkeypatch.setattr(m, "procesar_comando", procesar)
+    assert m.seguir_conversacion(None, None) == 2
+    assert [c.args[0] for c in procesar.call_args_list] == ["¿y para qué sirve?", "dame un ejemplo"]
+
+
+def test_conversacion_continua_termina_con_despedida(m, monkeypatch):
+    monkeypatch.setattr(m, "_conversacion_continua_activa", lambda: True)
+    monkeypatch.setattr(m, "escuchar", _frases("gracias, es todo", "esto ya no se oye"))
+    procesar = mock.MagicMock()
+    monkeypatch.setattr(m, "procesar_comando", procesar)
+    assert m.seguir_conversacion(None, None) == 0
+    procesar.assert_not_called()
+    m.voice.hablar.assert_called_once()
+
+
+def test_conversacion_continua_quita_la_palabra_clave_si_la_dice(m, monkeypatch):
+    monkeypatch.setattr(m, "_conversacion_continua_activa", lambda: True)
+    monkeypatch.setattr(m, "escuchar", _frases(f"{CLAVE} abre paint", None))
+    procesar = mock.MagicMock()
+    monkeypatch.setattr(m, "procesar_comando", procesar)
+    m.seguir_conversacion(None, None)
+    procesar.assert_called_once_with("abre paint")
+
+
+def test_conversacion_continua_apagada_no_escucha(m, monkeypatch):
+    monkeypatch.setattr(m, "_conversacion_continua_activa", lambda: False)
+    escuchar = mock.MagicMock()
+    monkeypatch.setattr(m, "escuchar", escuchar)
+    assert m.seguir_conversacion(None, None) == 0
+    escuchar.assert_not_called()
+
+
+def test_conversacion_continua_tiene_tope(m, monkeypatch):
+    monkeypatch.setattr(m, "_conversacion_continua_activa", lambda: True)
+    monkeypatch.setattr(m, "escuchar", lambda *a, **k: "otra pregunta")
+    monkeypatch.setattr(m, "procesar_comando", mock.MagicMock())
+    assert m.seguir_conversacion(None, None) == m.MAX_TURNOS_SEGUIDOS
+
+
+@pytest.mark.parametrize("frase,es", [("gracias, es todo", True), ("nada más", True), ("that's all", True),
+                                      ("Gracias Azmuth", True), ("ya no quiero música, pon otra", False),
+                                      ("gracias por explicarme, ¿y lo otro?", False)])
+def test_despedidas(frase, es):
+    assert main.es_despedida(frase) is es
+
+
+def test_bucle_sigue_la_conversacion_tras_la_palabra_clave(m, monkeypatch):
+    monkeypatch.setattr(m, "_conversacion_continua_activa", lambda: True)
+    monkeypatch.setattr(m, "calibrar_umbral", lambda: 123)
+    monkeypatch.setattr(m.threading, "Thread", mock.MagicMock())
+    monkeypatch.setattr(m, "_revisar_sugerencia_pendiente", mock.MagicMock())
+    frases = iter([f"{CLAVE} qué es devops", "y para qué sirve", None, SystemExit()])
+
+    def escuchar_falso(*a, **k):
+        x = next(frases)
+        if isinstance(x, BaseException):
+            raise x
+        return x
+    monkeypatch.setattr(m, "escuchar", escuchar_falso)
+    procesar = mock.MagicMock()
+    monkeypatch.setattr(m, "procesar_comando", procesar)
+    with pytest.raises(SystemExit):
+        m.iniciar()
+    assert [c.args[0] for c in procesar.call_args_list] == ["qué es devops", "y para qué sirve"]

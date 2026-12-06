@@ -1,0 +1,99 @@
+# Análisis de calidad con SonarQube + pruebas de interfaz con Selenium.
+# SonarQube Community corre como contenedor de servicio dentro del pipeline:
+# no necesita cuenta externa ni secretos. Los resultados (JSON, resumen y
+# capturas del panel) se guardan en calidad/ para el informe de calidad.
+name: SonarQube y Selenium
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sonarqube
+  cancel-in-progress: false
+
+jobs:
+  sonarqube:
+    name: Análisis estático (SonarQube) y pruebas automatizadas (Selenium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      sonarqube:
+        image: sonarqube:community
+        ports:
+          - 9000:9000
+        env:
+          SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    steps:
+      - name: Descargar el código (historial completo para SonarQube)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Instalar Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Instalar dependencias (pytest, Selenium, pysonar)
+        run: pip install -r requirements-dev.txt pysonar
+
+      - name: Pruebas unitarias, de integración y Selenium (Chrome) con cobertura
+        run: |
+          google-chrome --version
+          pytest --cov --cov-report=xml:reports/coverage.xml --cov-report=json:reports/coverage.json \
+                 --junitxml=reports/pruebas.xml -o junit_family=xunit1 -q
+          pytest tests/selenium -v --junitxml=reports/selenium.xml -o junit_family=xunit1 -p no:cov
+
+      - name: Preparar SonarQube (contraseña, proyecto, token y puerta de calidad)
+        run: |
+          CLAVE="Az-$(openssl rand -hex 12)-Q1!"
+          echo "::add-mask::$CLAVE"
+          echo "SONAR_CLAVE=$CLAVE" >> "$GITHUB_ENV"
+          SONAR_URL=http://localhost:9000 NUEVA_CLAVE="$CLAVE" bash calidad/sonarqube/preparar_servidor.sh
+
+      - name: Análisis estático con SonarScanner (pysonar)
+        env:
+          SONAR_HOST_URL: http://localhost:9000
+        run: pysonar -Dsonar.token="$SONAR_TOKEN" -Dsonar.scm.disabled=false
+
+      - name: Exportar resultados (puerta de calidad, medidas, issues, hotspots)
+        run: |
+          python calidad/sonarqube/exportar_resultados.py --url http://localhost:9000 \
+                 --clave "$SONAR_CLAVE" --salida calidad/sonarqube/resultados
+          cat calidad/sonarqube/resultados/resumen.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Capturas del panel de SonarQube (Selenium)
+        run: |
+          python calidad/sonarqube/capturas_sonarqube.py --url http://localhost:9000 \
+                 --clave "$SONAR_CLAVE" --salida calidad/sonarqube/resultados/capturas
+
+      - name: Guardar evidencias en el repositorio (calidad/)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p calidad/selenium/evidencias calidad/pruebas
+          cp reports/selenium/*.png calidad/selenium/evidencias/ || true
+          cp reports/selenium.xml calidad/selenium/resultados_selenium.xml
+          cp reports/pruebas.xml reports/coverage.json calidad/pruebas/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calidad
+          if ! git diff --cached --quiet; then
+            git commit -m "Resultados de SonarQube y Selenium del commit ${GITHUB_SHA::7} [skip ci]"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
+          fi
+
+      - name: Guardar como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calidad-sonarqube-selenium
+          path: |
+            calidad/
+            reports/

@@ -1,22 +1,26 @@
 """
 servidor.py — El ÚNICO servidor web de A.Z.M.U.T.H.
 """
+import json
 import os
 import platform
 import threading
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 import acciones_remotas
+import adjuntos
 import chats
 import config
 import estado
 import idioma
+import interfaz
 import monitoreo
 import rutas
+import seguridad
 import tematicas
 
 app = FastAPI()
@@ -28,6 +32,10 @@ _JS_TOKEN = """<script>
   const q = new URLSearchParams(location.search).get('token');
   try { if (q) localStorage.setItem('azmuthToken', q); } catch (e) {}
   let t = q; try { t = t || localStorage.getItem('azmuthToken'); } catch (e) {}
+  if (q) {
+    // Quita el token de la barra de direcciones (historial, capturas de pantalla)
+    try { const u = new URL(location.href); u.searchParams.delete('token'); history.replaceState(null, '', u); } catch (e) {}
+  }
   if (!t) return;
   const original = window.fetch;
   window.fetch = (url, op = {}) => {
@@ -62,7 +70,7 @@ def _token_valido(request) -> bool:
 _COOKIE = "azmuth_token"
 # Las imágenes del Omnitrix son públicas: un <img> no puede mandar la cabecera
 # del token (DEF-017: salían rotas las que no estaban en caché).
-_RUTAS_PUBLICAS = ("/imagenes/",)
+_RUTAS_PUBLICAS = ("/imagenes/", "/robots.txt")
 
 
 @app.middleware("http")
@@ -72,14 +80,55 @@ async def _proteger_acceso_remoto(request, call_next):
     if request.url.path.startswith(_RUTAS_PUBLICAS):
         return await call_next(request)
     if not _token_valido(request):
+        ip = seguridad.ip_cliente(request)
         monitoreo.registrar_evento(f"Acceso remoto rechazado: {request.method} {request.url.path}")
+        if seguridad.registrar_fallo_token(ip):
+            monitoreo.registrar_evento(f"IP {ip} bloqueada {config.BLOQUEO_TOKEN_MIN} min por tokens incorrectos")
         return JSONResponse(status_code=401, content={"status": "error", "mensaje": "Token inválido"})
+    seguridad.limpiar_fallos(seguridad.ip_cliente(request))
     respuesta = await call_next(request)
     if request.query_params.get("token"):
         # Recordar el token en el celular/reloj: así las imágenes y recargas también pasan
         respuesta.set_cookie(_COOKIE, config.TOKEN_REMOTO, max_age=31_536_000,
                              httponly=True, secure=True, samesite="lax")
     return respuesta
+
+def _demasiadas(segundos: float, mensaje: str):
+    return JSONResponse(status_code=429, headers={"Retry-After": str(int(segundos) + 1)},
+                        content={"status": "error", "mensaje": mensaje})
+
+
+_avisos = seguridad.LimitadorTasa(60)   # registra en el log 1 aviso por IP por minuto, no miles
+
+
+@app.middleware("http")
+async def _limitar_abusos(request, call_next):
+    """Rate limiting, bloqueo por fuerza bruta y tamaño máximo de las peticiones.
+    Va por fuera del token: un bot bloqueado ni siquiera llega a probar claves."""
+    largo = request.headers.get("content-length", "")
+    if largo.isdigit() and int(largo) > config.MAX_CUERPO_KB * 1024:
+        return JSONResponse(status_code=413, content={"status": "error", "mensaje": "Petición demasiado grande"})
+    if seguridad.es_local(request):
+        return await call_next(request)
+    ip = seguridad.ip_cliente(request)
+    espera = seguridad.segundos_bloqueado(ip)
+    if espera:
+        return _demasiadas(espera, "Demasiados intentos con token incorrecto. Espere unos minutos.")
+    espera = seguridad.general.registrar(ip, config.LIMITE_PETICIONES_MIN)
+    if not espera and seguridad.es_mensaje_de_chat(request):
+        espera = seguridad.mensajes.registrar(ip, config.LIMITE_MENSAJES_MIN)
+    if espera:
+        if not _avisos.registrar(ip, 1):
+            monitoreo.registrar_evento(f"Límite de peticiones alcanzado por {ip}: {request.method} {request.url.path}")
+        return _demasiadas(espera, "Demasiadas peticiones. Espere un momento.")
+    return await call_next(request)
+
+
+@app.middleware("http")
+async def _cabeceras_de_seguridad(request, call_next):
+    """La más externa: también los 401/413/429 llevan las cabeceras."""
+    return seguridad.agregar_cabeceras(request, await call_next(request))
+
 
 # Montamos la carpeta de imágenes para que estén accesibles por URL (ej: /imagenes/Fuego.png)
 _RUTA_IMAGENES = os.path.join(rutas.CARPETA_RECURSOS, "imagenes")
@@ -98,6 +147,12 @@ def home():
         return "<h1>Error: No se encontró el archivo 'azmuth.html' en la raíz del proyecto.</h1>"
 
 
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots():
+    """Que los buscadores no indexen el dominio de Ngrok."""
+    return "User-agent: *\nDisallow: /\n"
+
+
 @app.get("/estado")
 def obtener_estado():
     return estado.obtener_estado()
@@ -111,7 +166,7 @@ async def _error_no_controlado(request: Request, error: Exception):
 
 
 class CambioIdioma(BaseModel):
-    idioma: str
+    idioma: str = Field(max_length=20)
 
 
 @app.get("/idioma")
@@ -127,7 +182,7 @@ def cambiar_idioma(datos: CambioIdioma):
 
 
 class CambioTematica(BaseModel):
-    tematica: str
+    tematica: str = Field(max_length=40)
 
 
 @app.get("/tematica")
@@ -159,15 +214,17 @@ def salud():
 # sigue arrancando en el contenedor Docker del pipeline para la prueba de humo.
 
 class CambioModo(BaseModel):
-    modo: str
+    modo: str = Field(max_length=20)
 
 
 class NuevoMensaje(BaseModel):
-    texto: str
+    texto: str = Field("", max_length=20_000)
+    # Foto opcional en base64 o data URL (el navegador ya la manda achicada)
+    imagen: str | None = Field(None, max_length=17_000_000)
 
 
 class Renombrar(BaseModel):
-    titulo: str
+    titulo: str = Field(max_length=200)
 
 
 class VozChat(BaseModel):
@@ -259,6 +316,99 @@ def enviar_mensaje(chat_id: int, datos: NuevoMensaje):
     return {"respuesta": respuesta, "categoria": categoria, "chat_id": chat_id, "modo": estado.obtener_modo()}
 
 
+@app.post("/chats/{chat_id}/mensajes/flujo")
+def enviar_mensaje_flujo(chat_id: int, datos: NuevoMensaje):
+    """Chat en TIEMPO REAL: responde línea por línea (NDJSON) mientras la IA escribe.
+    {"tipo":"inicio"} → varios {"tipo":"texto","t":"..."} → {"tipo":"fin", ...}"""
+    texto = (datos.texto or "").strip()
+    imagen = None
+    if datos.imagen:
+        try:
+            imagen = adjuntos.guardar_imagen(datos.imagen)
+        except adjuntos.ImagenInvalida as e:
+            raise HTTPException(400, str(e))
+    if not texto and not imagen:
+        raise HTTPException(400, "El mensaje está vacío")
+    _chat_o_404(chat_id)
+    import nucleo
+
+    def _linea(evento):
+        return json.dumps(evento, ensure_ascii=False) + "\n"
+
+    def generar():
+        estado.log(f"USTED (texto): {(texto or '📷 imagen')[:100]}")
+        estado.set_estado("procesando", texto or "Viendo la imagen")
+        final = None
+        try:
+            for evento in nucleo.responder_en_chat_flujo(texto, chat_id, origen="texto", imagen=imagen):
+                if evento["tipo"] == "fin":
+                    final = dict(evento, modo=estado.obtener_modo())
+                    evento = final
+                yield _linea(evento)
+        except Exception as e:
+            monitoreo.registrar_error("chat en tiempo real", e)
+            yield _linea({"tipo": "error", "mensaje": "No pude responder; intente de nuevo."})
+        finally:
+            estado.set_estado("reposo")
+        if final:
+            estado.log(f"AZMUTH (texto): {final['respuesta'][:100]}")
+            if chats.obtener_ajuste("voz_chat", "1") == "1":
+                threading.Thread(target=_hablar_en_segundo_plano, args=(final["respuesta"],), daemon=True).start()
+
+    return StreamingResponse(generar(), media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.get("/adjuntos/{nombre}")
+def ver_adjunto(nombre: str):
+    camino = adjuntos.ruta(nombre)
+    if not camino:
+        raise HTTPException(404, "No existe esa imagen")
+    return FileResponse(camino, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
+
+
+# ====================== PERSONALIZACIÓN DEL ESCRITORIO ======================
+class ImagenFondo(BaseModel):
+    imagen: str = Field(max_length=17_000_000)
+
+
+@app.get("/interfaz")
+def ver_interfaz():
+    return interfaz.obtener()
+
+
+@app.post("/interfaz")
+def cambiar_interfaz(cambios: dict):
+    if len(cambios) > 40:
+        raise HTTPException(400, "Demasiados ajustes")
+    return interfaz.guardar(cambios)
+
+
+@app.post("/interfaz/restablecer")
+def restablecer_interfaz():
+    return interfaz.restablecer()
+
+
+@app.get("/interfaz/fondo")
+def ver_fondo():
+    if not os.path.isfile(interfaz.RUTA_FONDO):
+        raise HTTPException(404, "No hay imagen de fondo")
+    return FileResponse(interfaz.RUTA_FONDO, media_type="image/jpeg", headers={"Cache-Control": "no-cache"})
+
+
+@app.post("/interfaz/fondo")
+def subir_fondo(datos: ImagenFondo):
+    try:
+        return interfaz.guardar_fondo(datos.imagen)
+    except adjuntos.ImagenInvalida as e:
+        raise HTTPException(400, str(e))
+
+
+@app.delete("/interfaz/fondo")
+def quitar_fondo():
+    return interfaz.borrar_fondo()
+
+
 def _hablar_en_segundo_plano(respuesta: str):
     try:
         import voice
@@ -273,7 +423,7 @@ def _terminar(mensaje: str, status: str = "ok"):
 
 
 @app.get("/comando")
-def ejecutar_accion(accion: str):
+def ejecutar_accion(accion: str = Query(max_length=60)):
     accion = accion.lower().strip()
     estado.set_estado("ejecutando", f"Comando remoto: {accion}")
     mensaje = acciones_remotas.ejecutar(accion)

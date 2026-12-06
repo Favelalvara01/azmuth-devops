@@ -8,7 +8,7 @@ tenga que decir "recuerda que...") y la generación periódica de un
 perfil de personalidad/estilo a partir de todo lo que Azmuth ya sabe.
 """
 import re
-import anthropic
+
 import config
 import idioma
 import tematicas
@@ -131,9 +131,127 @@ def completar(system: str, mensajes: list, max_tokens: int) -> str:
     raise RuntimeError("; ".join(f"{NOMBRES[n]}: {e}" for n, e in errores) or SIN_CLAVE)
 
 
+def _flujo_con(nombre, system, mensajes, max_tokens):
+    """Texto por pedacitos de una IA. Si esa IA no sabe hacerlo, entrega todo de una vez."""
+    if nombre == "claude":
+        with _obtener_cliente().messages.stream(model=config.MODELO_CLAUDE, max_tokens=max_tokens,
+                                                system=system, messages=mensajes) as flujo:
+            yield from flujo.text_stream
+        return
+    import importlib
+    modulo = importlib.import_module({"deepseek": "deepseek_ia", "groq": "groq_ia", "gemini": "gemini"}[nombre])
+    if hasattr(modulo, "completar_stream"):
+        yield from modulo.completar_stream(system, mensajes, max_tokens)
+    else:
+        yield _con(nombre, system, mensajes, max_tokens)
+
+
+def completar_stream(system: str, mensajes: list, max_tokens: int):
+    """Como completar(), pero entrega la respuesta mientras se escribe. Si una IA falla
+    ANTES de mandar texto se prueba la siguiente; si se corta a la mitad, se avisa."""
+    con_imagen = _tiene_imagen(mensajes)
+    lista = proveedores(con_imagen)
+    if not lista and con_imagen and proveedores():
+        raise RuntimeError(SIN_VISION)
+    errores = []
+    for nombre in lista:
+        emitido = False
+        try:
+            for pedazo in _flujo_con(nombre, system, mensajes, max_tokens):
+                if pedazo:
+                    emitido = True
+                    yield pedazo
+            return
+        except Exception as e:
+            if emitido:
+                yield f"\n\n⚠️ (la respuesta se cortó: {str(e)[:120]})"
+                return
+            errores.append((nombre, e))
+            if len(lista) > 1:
+                try:
+                    import estado
+                    estado.log(f"{NOMBRES[nombre]} falló ({str(e)[:70]}); pruebo con otra IA")
+                except Exception:
+                    pass
+    if len(errores) == 1:
+        raise errores[0][1]
+    raise RuntimeError("; ".join(f"{NOMBRES[n]}: {e}" for n, e in errores) or SIN_CLAVE)
+
+
+class FiltroMemoria:
+    """Mientras la respuesta llega por pedacitos, esconde las marcas [MEMORIA: ...]
+    (el usuario nunca debe verlas), aunque una marca venga partida en varios pedazos."""
+    _MARCA = "[MEMORIA:"
+
+    def __init__(self):
+        self.total = ""
+        self._pendiente = ""
+
+    def alimentar(self, pedazo: str) -> str:
+        self.total += pedazo
+        self._pendiente += pedazo
+        salida = ""
+        while self._pendiente:
+            i = self._pendiente.find("[")
+            if i == -1:
+                salida += self._pendiente
+                self._pendiente = ""
+                break
+            salida += self._pendiente[:i]
+            self._pendiente = self._pendiente[i:]
+            inicio = self._pendiente[:len(self._MARCA)].upper()
+            if len(self._pendiente) < len(self._MARCA) and self._MARCA.startswith(inicio):
+                break  # todavía no se sabe si es una marca: se espera el siguiente pedazo
+            if inicio == self._MARCA:
+                fin = self._pendiente.find("]")
+                if fin == -1:
+                    break  # la marca sigue llegando
+                self._pendiente = self._pendiente[fin + 1:]
+                continue
+            salida += "["
+            self._pendiente = self._pendiente[1:]
+        return salida
+
+    def cerrar(self) -> str:
+        resto, self._pendiente = self._pendiente, ""
+        return "" if resto.upper().startswith(self._MARCA) else resto
+
+
+def preguntar_flujo(texto_usuario: str, mensajes: list, modo: str = "escritorio"):
+    """Versión en tiempo real de preguntar() para el chat escrito: entrega el texto
+    limpio por pedacitos y al terminar guarda los hechos [MEMORIA: ...]."""
+    if not proveedor():
+        yield SIN_CLAVE
+        return
+    system = _construir_system_prompt()
+    if modo == "escritorio":
+        system += EXTRA_ESCRITORIO
+    filtro = FiltroMemoria()
+    hubo_texto = False
+    try:
+        for pedazo in completar_stream(system, mensajes, 2000 if modo == "escritorio" else 800):
+            limpio = filtro.alimentar(pedazo)
+            if limpio:
+                hubo_texto = hubo_texto or bool(limpio.strip())
+                yield limpio
+        resto = filtro.cerrar()
+        if resto:
+            hubo_texto = hubo_texto or bool(resto.strip())
+            yield resto
+    except Exception as e:
+        yield ("\n\n" if hubo_texto else "") + f"Tuve un problema conectando con mi cerebro: {e}"
+        return
+    finally:
+        if filtro.total:
+            _extraer_y_guardar_memoria(filtro.total)
+    if not hubo_texto:
+        yield "No logré generar una respuesta. ¿Puede intentarlo de nuevo?"
+
+
 def _obtener_cliente():
     global _cliente
     if _cliente is None:
+        import anthropic  # se importa al primer uso: el SDK tarda en cargar y frenaba el arranque
         _cliente = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
     return _cliente
 

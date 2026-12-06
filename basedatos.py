@@ -133,4 +133,7 @@ def _crear_tablas(con):
         ultima_actualizacion TEXT
     );
     """)
+    # Migración: las fotos del chat de escritorio (columna nueva en bases ya existentes)
+    if "imagen" not in {fila[1] for fila in con.execute("PRAGMA table_info(mensajes)")}:
+        con.execute("ALTER TABLE mensajes ADD COLUMN imagen TEXT")
     con.commit()

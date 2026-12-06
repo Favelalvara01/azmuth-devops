@@ -1,4 +1,6 @@
-"""Temáticas de temporada de Azmuth: normal (Omnitrix), Halloween, Día de Muertos y Navidad.
+"""Temáticas de temporada de Azmuth: normal, Año Nuevo, San Valentín, Primavera, Día del Niño,
+Día de las Madres, Día del Padre, Verano, Regreso a clases, Fiestas Patrias, Halloween, Día de
+Muertos y Navidad (casi todos los meses tienen su celebración).
 
 La temática cambia los colores y animaciones de la ventana (azmuth.html), el saludo al
 iniciar, un sonido corto de bienvenida y un toque ligero en las respuestas de la IA.
@@ -19,15 +21,33 @@ TEMAS = {
     "muertos": {"es": "Día de Muertos", "en": "Day of the Dead"},
     "navidad": {"es": "Navidad", "en": "Christmas"},
     "sanvalentin": {"es": "San Valentín", "en": "Valentine's Day"},
+    "anionuevo": {"es": "Año Nuevo", "en": "New Year"},
+    "primavera": {"es": "Primavera", "en": "Spring"},
+    "ninos": {"es": "Día del Niño", "en": "Children's Day"},
+    "madres": {"es": "Día de las Madres", "en": "Mother's Day"},
+    "padre": {"es": "Día del Padre", "en": "Father's Day"},
+    "verano": {"es": "Vacaciones de verano", "en": "Summer break"},
+    "regreso": {"es": "Regreso a clases", "en": "Back to school"},
+    "patrias": {"es": "Fiestas Patrias", "en": "Mexican Independence"},
 }
 
-# (mes, día) de inicio y fin de cada temporada; Navidad cruza el año nuevo.
+# (mes, día) de inicio y fin de cada temporada; gana la primera que coincida.
+# Navidad cruza el año nuevo, con el Año Nuevo (31 de dic. al 2 de ene.) en medio.
+# El Día del Padre cambia cada año (tercer domingo de junio): ver _es_dia_del_padre().
 _TEMPORADAS = (
+    ("anionuevo", (12, 31), (12, 31)),
+    ("anionuevo", (1, 1), (1, 2)),
     ("halloween", (10, 1), (10, 31)),
     ("muertos", (11, 1), (11, 3)),
     ("navidad", (12, 1), (12, 31)),
     ("navidad", (1, 1), (1, 6)),
     ("sanvalentin", (2, 1), (2, 14)),
+    ("primavera", (3, 20), (3, 31)),
+    ("ninos", (4, 24), (4, 30)),
+    ("madres", (5, 1), (5, 10)),
+    ("verano", (7, 1), (7, 31)),
+    ("regreso", (8, 15), (8, 31)),
+    ("patrias", (9, 1), (9, 16)),
 )
 
 _SALUDOS = {
@@ -42,6 +62,22 @@ _SALUDOS = {
                 "System online. Smells like hot punch and fresh lights. Happy holidays, {trato}! At your service."),
     "sanvalentin": ("Sistema iniciado con el corazón a mil. ¡Feliz Día del Amor y la Amistad, {trato}! A sus órdenes.",
                     "System online with a full heart. Happy Valentine's Day, {trato}! At your service."),
+    "anionuevo": ("Sistema iniciado entre fuegos artificiales. ¡Feliz Año Nuevo, {trato}! Que este año venga con todo. A sus órdenes.",
+                  "System online among the fireworks. Happy New Year, {trato}! Let's make this year count. At your service."),
+    "primavera": ("Sistema iniciado. Ya florecieron las jacarandas y hay mariposas en el aire. ¡Feliz primavera, {trato}! A sus órdenes.",
+                  "System online. The trees are blooming and there are butterflies in the air. Happy spring, {trato}! At your service."),
+    "ninos": ("Sistema iniciado con globos y confeti. ¡Feliz Día del Niño, {trato}! Que nunca se le acabe lo curioso. A sus órdenes.",
+              "System online with balloons and confetti. Happy Children's Day, {trato}! Stay curious. At your service."),
+    "madres": ("Sistema iniciado entre flores. ¡Feliz Día de las Madres! No olvide felicitar a mamá, {trato}. A sus órdenes.",
+               "System online among the flowers. Happy Mother's Day! Don't forget to call your mom, {trato}. At your service."),
+    "padre": ("Sistema iniciado. ¡Feliz Día del Padre! Buen día para una carne asada, {trato}. A sus órdenes.",
+              "System online. Happy Father's Day! A great day for a cookout, {trato}. At your service."),
+    "verano": ("Sistema iniciado con sol, playa y vacaciones. ¡Feliz verano, {trato}! No olvide hidratarse. A sus órdenes.",
+               "System online with sun, beach and vacation vibes. Happy summer, {trato}! Stay hydrated. At your service."),
+    "regreso": ("Sistema iniciado. Cuadernos listos y lápiz con punta: ¡feliz regreso a clases, {trato}! A sus órdenes.",
+                "System online. Notebooks ready and pencils sharpened: happy back to school, {trato}! At your service."),
+    "patrias": ("Sistema iniciado con el corazón tricolor. ¡Viva México, {trato}! Felices fiestas patrias. A sus órdenes.",
+                "System online with a tricolor heart. ¡Viva México, {trato}! Happy Independence Day. At your service."),
 }
 
 _TOQUES = {
@@ -49,6 +85,14 @@ _TOQUES = {
     "muertos": "Día de Muertos (cempasúchil, ofrendas, pan de muerto, calaveritas) 🌼",
     "navidad": "Navidad y fin de año (luces, ponche, posadas, regalos) 🎄",
     "sanvalentin": "San Valentín, Día del Amor y la Amistad (corazones, rosas, chocolates, cartas) 💘",
+    "anionuevo": "Año Nuevo (fuegos artificiales, uvas, propósitos, cuenta regresiva) 🎆",
+    "primavera": "Primavera (flores, jacarandas, mariposas, días soleados) 🌸",
+    "ninos": "Día del Niño (globos, juegos, dulces, rehiletes) 🎈",
+    "madres": "Día de las Madres, 10 de mayo (flores, cariño, serenata) 💐",
+    "padre": "Día del Padre (carne asada, convivencia, agradecimiento) 👔",
+    "verano": "vacaciones de verano (sol, playa, alberca, descanso) 🏖️",
+    "regreso": "regreso a clases (cuadernos, útiles, horarios, ánimo para estudiar) 📚",
+    "patrias": "Fiestas Patrias de México (verde, blanco y rojo, el Grito, pozole, ¡viva México!) 🇲🇽",
 }
 
 _preferencia = None  # "auto" o el nombre de una temática; None = aún no se lee de la BD
@@ -58,6 +102,16 @@ def _hoy() -> datetime.date:
     return datetime.date.today()
 
 
+def tercer_domingo_de_junio(anio: int) -> datetime.date:
+    primero = datetime.date(anio, 6, 1)
+    return primero + datetime.timedelta(days=(6 - primero.weekday()) % 7 + 14)
+
+
+def _es_dia_del_padre(fecha: datetime.date) -> bool:
+    """Los 3 días antes del tercer domingo de junio y el domingo mismo."""
+    return 0 <= (tercer_domingo_de_junio(fecha.year) - fecha).days <= 3
+
+
 def por_fecha(fecha: datetime.date = None) -> str:
     """Temática que toca en esa fecha (la de hoy si no se indica)."""
     fecha = fecha or _hoy()
@@ -65,6 +119,8 @@ def por_fecha(fecha: datetime.date = None) -> str:
     for nombre, inicio, fin in _TEMPORADAS:
         if inicio <= dia <= fin:
             return nombre
+    if _es_dia_del_padre(fecha):
+        return "padre"
     return "normal"
 
 
@@ -235,8 +291,107 @@ def _jo_jo_jo(muestras, inicio):
         _mezclar(muestras, inicio + t, _silaba(dur, f_ini, f_fin, _VOCAL_O_GRAVE, rnd, aire=0.09, vibrato=0.02, ronco=0.02), 0.85)
 
 
+def _ruido(muestras, inicio, dur, vol=0.3, decaimiento=12.0, semilla=1, agudo=False):
+    """Ráfaga de ruido (estallido de cohete, oleaje, aplauso)."""
+    rnd = random.Random(semilla)
+    i0, previo = int(inicio * _TASA), 0.0
+    for k in range(int(dur * _TASA)):
+        t = k / _TASA
+        r = rnd.uniform(-1, 1)
+        valor = (r - previo) if agudo else (r + previo) / 2
+        previo = r
+        if 0 <= i0 + k < len(muestras):
+            muestras[i0 + k] += vol * valor * math.exp(-decaimiento * t) * min(1.0, t / 0.004)
+
+
+_METAL = ((1, 1.0), (2, 0.6), (3, 0.45), (4, 0.25), (5, 0.12))       # trompeta / metales
+_CAJITA = ((1, 1.0), (3.0, 0.22), (5.4, 0.08))                         # cajita de música
+_XILOFONO = ((1, 1.0), (3.9, 0.3), (9.2, 0.08))
+_STEEL = ((1, 1.0), (2.0, 0.5), (3.01, 0.25), (4.2, 0.1))              # tambor metálico caribeño
+_CAMPANA = ((1, 1.0), (2.76, 0.4), (5.4, 0.2))
+
+
+def _son_anionuevo(m: list):
+    for i in range(3):                                   # 3... 2... 1...
+        _nota(m, i * 0.45, 0.18, 880, vol=0.25, decaimiento=10)
+    _nota(m, 1.35, 0.35, 1760, vol=0.3, decaimiento=6)
+    for i, t in enumerate((1.5, 1.75, 2.0, 2.3, 2.55)):  # cohetes: silbido y estallido
+        _nota(m, t - 0.3, 0.3, 600 + i * 90, vol=0.05, decaimiento=1, glide_a=1900 + i * 120)
+        _ruido(m, t, 0.7, vol=0.45, decaimiento=7, semilla=i + 1)
+        _ruido(m, t + 0.05, 0.6, vol=0.12, decaimiento=5, semilla=i + 9, agudo=True)
+    for f in (523.25, 659.25, 783.99, 1046.5):
+        _nota(m, 1.5, 1.4, f, vol=0.12, decaimiento=2, parciales=_CAMPANA)
+
+
+def _son_patrias(m: list):
+    for i, (t, f, d) in enumerate(((0, 392.0, .18), (.2, 523.25, .18), (.4, 659.25, .18), (.6, 783.99, .5),
+                                   (1.15, 659.25, .18), (1.35, 783.99, .9))):  # fanfarria
+        _nota(m, t, d + 0.15, f, vol=0.3, decaimiento=2.5, parciales=_METAL, vibrato=0.006 if d > .4 else 0)
+    for f in (261.63, 329.63, 392.0):
+        _nota(m, 1.35, 1.0, f, vol=0.14, decaimiento=2, parciales=_METAL)
+    _nota(m, 2.0, 1.4, 196.0, vol=0.35, decaimiento=1.6, parciales=((1, 1.0), (2.4, .5), (3.9, .3), (5.2, .2)))  # campana
+
+
+def _son_madres(m: list):
+    for i, f in enumerate((349.23, 440.0, 523.25, 698.46, 659.25, 523.25, 587.33, 698.46)):
+        _nota(m, i * 0.2, 1.0, f, vol=0.24, decaimiento=3, parciales=_CAJITA)
+    for f in (349.23, 440.0, 523.25):
+        _nota(m, 1.65, 1.0, f, vol=0.13, decaimiento=2.5, parciales=_CAJITA)
+
+
+def _son_ninos(m: list):
+    for i, f in enumerate((523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5)):
+        _nota(m, i * 0.1, 0.4, f, vol=0.28, decaimiento=8, parciales=_XILOFONO)
+    _nota(m, 0.95, 0.45, 180, vol=0.3, decaimiento=4, glide_a=520, vibrato=0.05)    # "boing"
+    for f in (523.25, 659.25, 783.99):
+        _nota(m, 1.45, 0.7, f, vol=0.16, decaimiento=4, parciales=_XILOFONO)
+
+
+def _son_primavera(m: list):
+    for i, t in enumerate((0.0, 0.18, 0.55, 0.7, 1.2, 1.32, 1.44)):  # pajaritos
+        base = 2600 + (i % 3) * 300
+        _nota(m, t, 0.12, base, vol=0.13, decaimiento=8, glide_a=base * 1.35, vibrato=0.03)
+    for i, f in enumerate((659.25, 783.99, 987.77, 1174.66)):
+        _nota(m, 0.3 + i * 0.25, 1.0, f, vol=0.1, decaimiento=2.5, parciales=_CAMPANA)
+
+
+def _son_padre(m: list):
+    for t, acorde in ((0.0, (196.0, 246.94, 293.66)), (0.6, (220.0, 261.63, 329.63)), (1.2, (196.0, 246.94, 293.66, 392.0))):
+        for f in acorde:
+            _nota(m, t, 0.9 if t < 1 else 1.2, f, vol=0.15, decaimiento=2.2, parciales=_METAL)
+
+
+def _son_verano(m: list):
+    _ruido(m, 0.0, 2.6, vol=0.1, decaimiento=0.8, semilla=4)      # olas
+    ritmo = ((0.2, 587.33), (0.4, 659.25), (0.6, 783.99), (0.9, 659.25), (1.1, 783.99), (1.3, 880.0), (1.6, 783.99))
+    for t, f in ritmo:
+        _nota(m, t, 0.5, f, vol=0.24, decaimiento=5, parciales=_STEEL)
+
+
+def _son_regreso(m: list):
+    for k in range(16):                                    # timbre de la escuela
+        _nota(m, k * 0.07, 0.09, 1318.5, vol=0.22, decaimiento=20, parciales=_CAMPANA)
+    for i, f in enumerate((523.25, 659.25, 783.99, 1046.5)):
+        _nota(m, 1.3 + i * 0.12, 0.6, f, vol=0.18, decaimiento=5, parciales=_XILOFONO)
+
+
+_SONIDOS_NUEVOS = {"anionuevo": _son_anionuevo, "patrias": _son_patrias, "madres": _son_madres, "ninos": _son_ninos,
+                   "primavera": _son_primavera, "padre": _son_padre, "verano": _son_verano, "regreso": _son_regreso}
+
+
+def _sintetizar_nuevas(tema: str, m: list):
+    """Sonido de las temáticas nuevas: cada una en su propia función (antes era un
+    solo if/elif con complejidad ciclomática 27, rango D, que rompía el gate de radon)."""
+    sonido = _SONIDOS_NUEVOS.get(tema)
+    if sonido:
+        sonido(m)
+
+_DURACIONES = {"halloween": 3.0, "muertos": 1.9, "navidad": 3.8, "sanvalentin": 2.9, "anionuevo": 3.2, "patrias": 3.4,
+               "madres": 2.8, "ninos": 2.3, "primavera": 2.2, "padre": 2.5, "verano": 2.6, "regreso": 2.0}
+
+
 def _sintetizar(tema: str) -> bytes:
-    dur = {"halloween": 3.0, "muertos": 1.9, "navidad": 3.8, "sanvalentin": 2.9}.get(tema)
+    dur = _DURACIONES.get(tema)
     if not dur:
         return b""
     m = [0.0] * int(dur * _TASA)
@@ -267,6 +422,8 @@ def _sintetizar(tema: str) -> bytes:
         for inicio, d in ritmo:  # luego "jingle bells, jingle bells" con cascabeles
             _nota(m, 2.0 + inicio * 0.8, d + 0.3, 659.25, vol=0.22, decaimiento=5, parciales=campana)
         _cascabeles(m, 1.9, dur - 1.9, vol=0.08)
+    else:
+        _sintetizar_nuevas(tema, m)
     pico = max(abs(x) for x in m) or 1.0
     salida = io.BytesIO()
     with wave.open(salida, "wb") as w:

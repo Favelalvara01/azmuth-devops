@@ -16,6 +16,7 @@ markers = [
     "interfaz: contrato de la API y elementos de la interfaz gráfica",
     "seguridad: autenticación, inyección, secretos y exposición de datos",
     "api_remota: API corriendo en la VM de VirtualBox (hiperconvergencia)",
+    "selenium: automatización de la interfaz web con Selenium WebDriver (Chrome)",
 ]
 
 [tool.coverage.run]

@@ -61,6 +61,25 @@ TOKEN_REMOTO = os.getenv("TOKEN_REMOTO", "").strip()
 # con EXIGIR_TOKEN_EN_RED=1 también se pide el token a los equipos de la red local.
 EXIGIR_TOKEN_EN_RED = os.getenv("EXIGIR_TOKEN_EN_RED", "0").strip() == "1"
 
+
+def _entero(nombre: str, defecto: int) -> int:
+    try:
+        return int(os.getenv(nombre, "").strip() or defecto)
+    except ValueError:
+        return defecto
+
+
+# --- Protección contra abusos (solo clientes remotos; la ventana local no se limita) ---
+# Peticiones por minuto de cada celular/equipo remoto (0 = sin límite).
+LIMITE_PETICIONES_MIN = _entero("LIMITE_PETICIONES_MIN", 300)
+# Mensajes al chat por minuto desde fuera (cada uno gasta créditos de la IA).
+LIMITE_MENSAJES_MIN = _entero("LIMITE_MENSAJES_MIN", 20)
+# Tokens incorrectos permitidos antes de bloquear esa IP, y por cuántos minutos.
+INTENTOS_TOKEN_MAX = _entero("INTENTOS_TOKEN_MAX", 10)
+BLOQUEO_TOKEN_MIN = _entero("BLOQUEO_TOKEN_MIN", 15)
+# Tamaño máximo del cuerpo de una petición (KB). Alcanza para mandar fotos en el chat.
+MAX_CUERPO_KB = _entero("MAX_CUERPO_KB", 16384)
+
 if not ANTHROPIC_API_KEY and (DEEPSEEK_API_KEY or GROQ_API_KEY or GEMINI_API_KEY):
     print("ℹ️  Sin ANTHROPIC_API_KEY: se usará "
           + " + ".join(n for n, k in (("DeepSeek", DEEPSEEK_API_KEY), ("Groq", GROQ_API_KEY), ("Gemini", GEMINI_API_KEY)) if k) + ".")

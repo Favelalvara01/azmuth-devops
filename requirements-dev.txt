@@ -16,3 +16,4 @@ ruff
 pip-audit
 bandit
 Pillow
+selenium>=4.20

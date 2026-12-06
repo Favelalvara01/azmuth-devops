@@ -64,6 +64,25 @@ def bd_temporal(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def adjuntos_temporales(tmp_path, monkeypatch):
+    """Las fotos del chat y el fondo personalizado van a una carpeta temporal."""
+    import adjuntos
+    import interfaz
+    monkeypatch.setattr(adjuntos, "CARPETA", str(tmp_path / "adjuntos"))
+    monkeypatch.setattr(interfaz, "RUTA_FONDO", str(tmp_path / "fondo.jpg"))
+    yield tmp_path / "adjuntos"
+
+
+@pytest.fixture(autouse=True)
+def limites_en_cero():
+    """Cada prueba empieza sin peticiones contadas ni IPs bloqueadas (rate limiting)."""
+    import seguridad
+    seguridad.reiniciar()
+    yield
+    seguridad.reiniciar()
+
+
+@pytest.fixture(autouse=True)
 def log_temporal(tmp_path, monkeypatch):
     """El registro de errores de las pruebas va a una carpeta temporal."""
     import monitoreo

@@ -1,0 +1,2 @@
+# Los scripts de bash deben quedarse con saltos de linea LF (los corre GitHub Actions en Linux)
+*.sh text eol=lf

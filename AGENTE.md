@@ -23,6 +23,15 @@ servidor.py     → servidor FastAPI único: sirve azmuth.html (la
                    interfaz), el endpoint /estado (para animar el
                    núcleo) y /comando (para el control remoto vía
                    Ngrok — reloj, celular, etc).
+adjuntos.py     → fotos del chat de escritorio: las valida, las achica
+                   y las guarda en datos/adjuntos/.
+interfaz.py     → personalización del escritorio (colores, fondo, letra,
+                   burbujas, comportamiento) guardada en la base.
+sse.py          → lee las respuestas en tiempo real (streaming) de
+                   Groq, DeepSeek y Gemini.
+seguridad.py    → defensas del servidor para lo que llega por Ngrok o
+                   la red: límite de peticiones, bloqueo por tokens
+                   incorrectos y cabeceras de seguridad HTTP.
 main.py         → escucha el micrófono todo el tiempo, esperando la
                    palabra clave. Cuando la oye, captura tu comando.
                    Ya no abre su propio servidor (antes duplicaba uno

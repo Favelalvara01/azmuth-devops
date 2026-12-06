@@ -9,6 +9,8 @@ OWASP Top 10 (2021) y OWASP API Security Top 10 (2023):
   A05 Configuración insegura      -> rutas fuera de /imagenes, cookies, errores con traza
   A02 Exposición de datos         -> claves de la API que nunca deben salir en respuestas
   A07 XSS                         -> la interfaz escapa el HTML de los mensajes
+  API4 Consumo sin límites        -> rate limiting, bloqueo por fuerza bruta, tamaño de entradas
+  A05 Cabeceras de seguridad      -> nosniff, anti-iframe, CSP, HSTS, no indexar
 
 Se complementan con análisis estático (bandit), de dependencias (pip-audit)
 y un escaneo dinámico con OWASP ZAP contra la API en la VM (ver reporte).
@@ -22,6 +24,8 @@ from unittest import mock
 
 import pytest
 from fastapi.testclient import TestClient
+
+import seguridad
 
 import chats
 import config
@@ -160,3 +164,111 @@ def test_cs_13_texto_del_usuario_nunca_llega_a_la_shell(monkeypatch, frase):
     skills.procesar(frase)
     llamadas = [str(c) for c in subprocess.run.call_args_list + subprocess.Popen.call_args_list]
     assert not any("whoami" in c for c in llamadas)
+
+
+# ---------------- A05: cabeceras de seguridad ----------------
+@pytest.mark.parametrize("ruta", ["/", "/estado", "/reloj", "/chats"])
+def test_cs_14_respuestas_llevan_cabeceras_de_seguridad(ruta):
+    """CS-14: nosniff, no se deja meter en un iframe, CSP, sin Referer y sin indexar."""
+    h = TestClient(servidor.app).get(ruta).headers
+    assert h["x-content-type-options"] == "nosniff"
+    assert h["x-frame-options"] == "DENY"
+    assert "frame-ancestors 'none'" in h["content-security-policy"]
+    assert h["referrer-policy"] == "no-referrer"
+    assert "noindex" in h["x-robots-tag"]
+
+
+def test_cs_15_hsts_solo_por_https_y_tambien_en_errores(con_token):
+    """CS-15: HSTS cuando se entra por Ngrok (HTTPS); un 401 también lleva las cabeceras."""
+    assert "strict-transport-security" not in TestClient(servidor.app).get("/estado").headers
+    r = TestClient(servidor.app).get("/estado", headers={**INTERNET, "X-Forwarded-Proto": "https"})
+    assert r.status_code == 401
+    assert r.headers["strict-transport-security"].startswith("max-age=")
+    assert r.headers["x-frame-options"] == "DENY"
+
+
+def test_cs_16_robots_y_token_fuera_de_la_url(con_token):
+    """CS-16: robots.txt prohíbe indexar (sin token) y la página borra ?token= de la barra."""
+    r = TestClient(servidor.app).get("/robots.txt", headers=INTERNET)
+    assert r.status_code == 200 and "Disallow: /" in r.text
+    assert "history.replaceState" in servidor._JS_TOKEN
+
+
+# ---------------- API4: consumo de recursos sin límites ----------------
+def test_cs_17_rate_limiting_a_clientes_remotos(monkeypatch):
+    """CS-17: pasado el límite por minuto -> 429 con Retry-After; la ventana local nunca se limita."""
+    monkeypatch.setattr(config, "LIMITE_PETICIONES_MIN", 5)
+    remoto = TestClient(servidor.app)
+    codigos = [remoto.get("/estado", headers=INTERNET).status_code for _ in range(7)]
+    assert codigos == [200] * 5 + [429] * 2
+    r = remoto.get("/estado", headers=INTERNET)
+    assert int(r.headers["retry-after"]) >= 1 and r.json()["status"] == "error"
+    otra_ip = remoto.get("/estado", headers={"X-Forwarded-For": "201.9.9.9"})
+    assert otra_ip.status_code == 200                                   # cada cliente tiene su cupo
+    local = TestClient(servidor.app, client=("127.0.0.1", 51000))
+    assert all(local.get("/estado").status_code == 200 for _ in range(20))
+
+
+def test_cs_18_limite_de_mensajes_al_chat(monkeypatch):
+    """CS-18: cada mensaje gasta la API de IA; desde fuera hay un cupo menor solo para el chat."""
+    monkeypatch.setattr(config, "LIMITE_MENSAJES_MIN", 2)
+    remoto = TestClient(servidor.app)
+    codigos = [remoto.post("/chats/999999/mensajes", json={"texto": "hola"}, headers=INTERNET).status_code
+               for _ in range(3)]
+    assert codigos == [404, 404, 429]
+    assert remoto.get("/chats", headers=INTERNET).status_code == 200    # lo demás sigue funcionando
+
+
+def test_cs_19_no_se_puede_falsificar_la_ip_con_x_forwarded_for(monkeypatch):
+    """CS-19: se usa la IP que agrega Ngrok (la última); inventar otra al inicio no da cupo nuevo."""
+    monkeypatch.setattr(config, "LIMITE_PETICIONES_MIN", 3)
+    cliente = TestClient(servidor.app)
+    codigos = [cliente.get("/estado", headers={"X-Forwarded-For": f"10.0.0.{i}, 201.1.2.3"}).status_code
+               for i in range(5)]
+    assert codigos == [200, 200, 200, 429, 429]
+
+
+def test_cs_20_fuerza_bruta_del_token_bloquea_la_ip(monkeypatch, con_token):
+    """CS-20: tras varios tokens incorrectos la IP queda bloqueada, aunque luego acierte."""
+    monkeypatch.setattr(config, "INTENTOS_TOKEN_MAX", 3)
+    cliente = TestClient(servidor.app)
+    malos = [cliente.get("/estado", headers={**INTERNET, "X-Azmuth-Token": f"intento-{i}"}).status_code
+             for i in range(3)]
+    assert malos == [401, 401, 401]
+    bloqueado = cliente.get("/estado", headers={**INTERNET, "X-Azmuth-Token": con_token})
+    assert bloqueado.status_code == 429
+    assert seguridad.segundos_bloqueado("201.1.2.3") > 0
+    otro = cliente.get("/estado", headers={"X-Forwarded-For": "201.7.7.7", "X-Azmuth-Token": con_token})
+    assert otro.status_code == 200                                     # solo se bloquea al atacante
+
+
+def test_cs_21_acertar_el_token_reinicia_los_fallos(monkeypatch, con_token):
+    """CS-21: equivocarse un par de veces y luego entrar bien no acumula hacia el bloqueo."""
+    monkeypatch.setattr(config, "INTENTOS_TOKEN_MAX", 3)
+    cliente = TestClient(servidor.app)
+    for _ in range(3):
+        cliente.get("/estado", headers={**INTERNET, "X-Azmuth-Token": "mal"})
+        cliente.get("/estado", headers={**INTERNET, "X-Azmuth-Token": "mal"})
+        assert cliente.get("/estado", headers={**INTERNET, "X-Azmuth-Token": con_token}).status_code == 200
+
+
+@pytest.mark.parametrize("metodo,ruta,datos", [
+    ("post", "/chats/1/mensajes", {"texto": "x" * 20_001}),
+    ("patch", "/chats/1", {"titulo": "x" * 201}),
+    ("post", "/modo", {"modo": "x" * 21}),
+    ("post", "/idioma", {"idioma": "x" * 21}),
+    ("post", "/tematica", {"tematica": "x" * 41}),
+])
+def test_cs_22_entradas_demasiado_largas_se_rechazan(metodo, ruta, datos):
+    """CS-22: cada campo tiene un largo máximo (422) antes de llegar a la IA o a la base."""
+    assert getattr(TestClient(servidor.app), metodo)(ruta, json=datos).status_code == 422
+
+
+def test_cs_23_comando_y_cuerpo_con_tamano_maximo(monkeypatch):
+    """CS-23: /comando con acción gigante -> 422; un cuerpo enorme -> 413 sin procesarse."""
+    cliente = TestClient(servidor.app)
+    assert cliente.get("/comando", params={"accion": "A" * 61}).status_code == 422
+    monkeypatch.setattr(config, "MAX_CUERPO_KB", 1)
+    r = cliente.post("/chats/1/mensajes", content=b'{"texto": "' + b"x" * 2000 + b'"}',
+                     headers={"Content-Type": "application/json"})
+    assert r.status_code == 413

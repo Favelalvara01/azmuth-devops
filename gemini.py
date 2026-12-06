@@ -12,8 +12,10 @@ import time
 import requests
 
 import config
+import sse
 
 _URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
+_URL_FLUJO = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:streamGenerateContent?alt=sse"
 # Si un modelo no existe (404) o está saturado (503), se prueba el siguiente.
 # Se usan los alias "-latest" (Google los apunta al modelo vigente) y después
 # modelos con nombre fijo, por si un alias falla o está saturado.
@@ -135,3 +137,29 @@ def completar(system: str, mensajes: list, max_tokens: int = 800) -> str:
             _modelo_que_funciona = None  # dejó de funcionar: se vuelve a buscar
         time.sleep(0.3)
     raise _error_final(ultimo)
+
+
+def completar_stream(system: str, mensajes: list, max_tokens: int = 800):
+    """Igual que completar(), pero entregando el texto por pedacitos (chat en tiempo real).
+    Si el modelo falla o está saturado, cae a completar(), que prueba los de respaldo."""
+    global _modelo_que_funciona
+    modelo = _modelo_que_funciona or config.GEMINI_MODELO or _RESPALDOS[0]
+    cuerpo = convertir(system, mensajes, max_tokens)
+    try:
+        r = requests.post(_URL_FLUJO.format(modelo=modelo), json=cuerpo, timeout=_TIMEOUT, stream=True,
+                          headers={"x-goog-api-key": config.GEMINI_API_KEY})
+    except requests.RequestException:
+        r = None
+    if r is None or r.status_code != 200:
+        if r is not None and r.status_code == 429:
+            _revisar_error(r)
+        yield completar(system, mensajes, max_tokens)
+        return
+    inicio = time.time()
+    _modelo_que_funciona = modelo
+    for datos in sse.eventos(r):
+        for candidato in (datos.get("candidates") or [])[:1]:
+            for parte in (candidato.get("content") or {}).get("parts") or []:
+                if parte.get("text") and not parte.get("thought"):
+                    yield parte["text"]
+    _avisar(f"🧠 Gemini ({modelo}) respondió en tiempo real en {time.time() - inicio:.1f} s")

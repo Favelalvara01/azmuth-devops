@@ -12,6 +12,7 @@ import time
 import requests
 
 import config
+import sse
 
 _BASE = "https://api.deepseek.com"
 _RESPALDOS = ("deepseek-flash", "deepseek-v4-pro", "deepseek-chat")
@@ -60,7 +61,8 @@ def modelos_disponibles() -> list:
 
 def _pedir(modelo, cuerpo):
     try:
-        r = requests.post(f"{_BASE}/chat/completions", json=dict(cuerpo, model=modelo), headers=_headers(), timeout=_TIMEOUT)
+        r = requests.post(f"{_BASE}/chat/completions", json=dict(cuerpo, model=modelo), headers=_headers(), timeout=_TIMEOUT,
+                          **({"stream": True} if cuerpo.get("stream") else {}))
     except requests.Timeout:
         _avisar(f"DeepSeek ({modelo}) tardó más de {_TIMEOUT} s, se prueba otro")
         return None
@@ -99,6 +101,26 @@ def completar(system: str, mensajes: list, max_tokens: int = 800) -> str:
         _modelo_que_funciona = None
         candidatos = modelos_disponibles()
     raise ErrorDeepSeek(f"ningún modelo de DeepSeek respondió ({_detalle(ultimo) if ultimo is not None else 'sin respuesta'})")
+
+
+def completar_stream(system: str, mensajes: list, max_tokens: int = 800):
+    """Igual que completar(), pero entregando el texto por pedacitos (chat en tiempo real)."""
+    global _modelo_que_funciona
+    modelo = _modelo_que_funciona or config.DEEPSEEK_MODELO or _RESPALDOS[0]
+    cuerpo = dict(convertir(system, mensajes, max_tokens), stream=True)
+    r = _pedir(modelo, cuerpo)
+    if r is None or r.status_code != 200:
+        if r is not None:
+            _revisar_error(r)
+        yield completar(system, mensajes, max_tokens)
+        return
+    inicio = time.time()
+    _modelo_que_funciona = modelo
+    for datos in sse.eventos(r):
+        pedazo = ((datos.get("choices") or [{}])[0].get("delta") or {}).get("content")
+        if pedazo:
+            yield pedazo
+    _avisar(f"🐋 DeepSeek ({modelo}) respondió en tiempo real en {time.time() - inicio:.1f} s")
 
 
 def _avisar(texto: str):

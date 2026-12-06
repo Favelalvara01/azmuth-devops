@@ -45,6 +45,14 @@ push / pull request
         3. prueba de humo: GET /estado de la API FastAPI
 ```
 
+## Calidad con SonarQube y Selenium (`.github/workflows/sonarqube.yml`)
+
+En cada *push* el pipeline levanta **SonarQube Community** como contenedor de servicio,
+corre toda la suite (incluidas las **12 pruebas de interfaz con Selenium** en Chrome),
+analiza el código con **pysonar** contra la puerta de calidad *Azmuth*
+(cobertura ≥ 80 %, duplicación ≤ 3 %, fiabilidad/seguridad/mantenibilidad A) y guarda los
+resultados y capturas en [`calidad/`](calidad/README.md). En Windows: `ejecutar_selenium.bat`.
+
 ## Estructura
 
 ```
@@ -119,8 +127,41 @@ Las pruebas nuevas están en `tests/tipos_de_prueba/` y se ejecutan por tipo con
 | `usabilidad` | test_usabilidad.py | heurísticas de Nielsen y WCAG |
 | `funcional` / `no_funcional` | test_funcionales.py / test_no_funcionales.py | caja negra / rendimiento, carga, fiabilidad |
 | `humo` / `interfaz` | test_humo.py / test_interfaz.py | arranque / contratos de la API y la interfaz |
-| `seguridad` | test_seguridad.py | OWASP Top 10 |
+| `seguridad` | test_seguridad.py | OWASP Top 10 y API Security (rate limiting, cabeceras) |
 | `api_remota` | tests/api_remota/ | API en la VM de VirtualBox ([hiperconvergencia/](hiperconvergencia/README.md)) |
+
+## Modo escritorio
+
+- **Respuestas en tiempo real:** `POST /chats/{id}/mensajes/flujo` responde en NDJSON mientras la IA
+  escribe (Claude, DeepSeek, Groq y Gemini por *streaming*; si uno falla se usa el siguiente).
+- **Fotos:** botón 📎, pegar (Ctrl+V) o arrastrar. Se achican, se guardan en `datos/adjuntos/` y se
+  mandan a la IA con visión (Claude o Gemini).
+- **Personalizar (⚙):** tema claro/oscuro, color de acento, fondo (degradado, sólido o imagen propia),
+  tipo y tamaño de letra, espaciado, estilo de mensajes, ancho, avatar, enviar con Enter o Ctrl+Enter,
+  sonido, animaciones y conversación continua por voz. Se guarda en `datos/azmuth.db`.
+- **Conversación continua por voz:** tras responder sigue escuchando ~7 s sin la palabra clave;
+  "gracias, es todo" la termina.
+- **Animaciones de estado:** ondas y ecualizador al escuchar (cian) y al hablar (naranja), radar y
+  órbitas al pensar (morado) y un brillo en el borde de la ventana.
+- **Temáticas por fecha** (`tematicas.py`): Año Nuevo, San Valentín, Primavera, Día del Niño, Día de
+  las Madres, Día del Padre (tercer domingo de junio), Verano, Regreso a clases, Fiestas Patrias,
+  Halloween, Día de Muertos y Navidad; la normal tiene un diseño propio de tecnología alien.
+- **Arranque rápido:** la ventana sale de inmediato con una pantalla de carga y lo pesado se
+  carga en segundo plano.
+
+## Seguridad del servidor (`seguridad.py`)
+
+La ventana de escritorio escucha solo en `127.0.0.1`; lo que llega por Ngrok o por la
+red (VM / Docker) pasa por estas defensas, configurables en `.env`:
+
+| Defensa | Detalle | Variable |
+|---|---|---|
+| Rate limiting | peticiones por minuto por IP → 429 con `Retry-After` | `LIMITE_PETICIONES_MIN` (300) |
+| Cupo del chat | mensajes por minuto desde fuera (gastan la API de IA) | `LIMITE_MENSAJES_MIN` (20) |
+| Fuerza bruta / bots | tras N tokens incorrectos la IP queda bloqueada | `INTENTOS_TOKEN_MAX` (10), `BLOQUEO_TOKEN_MIN` (15) |
+| Tamaño de entradas | largo máximo por campo (422) y del cuerpo (413) | `MAX_CUERPO_KB` (16384) |
+| Cabeceras HTTP | `nosniff`, `X-Frame-Options`, CSP, `Referrer-Policy`, HSTS por HTTPS, `noindex` | — |
+| Token fuera de la URL | la página borra `?token=` de la barra al guardarlo | — |
 
 ## Defectos conocidos
 
