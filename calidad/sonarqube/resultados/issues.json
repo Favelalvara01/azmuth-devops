@@ -1,12 +1,12 @@
 {
-  "total": 25,
+  "total": 17,
   "facetas": [
     {
       "property": "severities",
       "values": [
         {
           "val": "MAJOR",
-          "count": 19
+          "count": 12
         },
         {
           "val": "MINOR",
@@ -17,11 +17,11 @@
           "count": 1
         },
         {
-          "val": "CRITICAL",
-          "count": 1
+          "val": "INFO",
+          "count": 0
         },
         {
-          "val": "INFO",
+          "val": "CRITICAL",
           "count": 0
         }
       ]
@@ -34,12 +34,12 @@
           "count": 16
         },
         {
-          "val": "BUG",
-          "count": 7
+          "val": "VULNERABILITY",
+          "count": 1
         },
         {
-          "val": "VULNERABILITY",
-          "count": 2
+          "val": "BUG",
+          "count": 0
         }
       ]
     },
@@ -48,11 +48,11 @@
       "values": [
         {
           "val": "HIGH",
-          "count": 1
+          "count": 0
         },
         {
           "val": "MEDIUM",
-          "count": 22
+          "count": 15
         },
         {
           "val": "LOW",
@@ -76,35 +76,19 @@
           "count": 10
         },
         {
-          "val": "javascript:S6324",
-          "count": 4
-        },
-        {
           "val": "javascript:S7773",
           "count": 3
-        },
-        {
-          "val": "Web:InputWithoutLabelCheck",
-          "count": 2
         },
         {
           "val": "javascript:S8786",
           "count": 2
         },
         {
+          "val": "docker:S6504",
+          "count": 1
+        },
+        {
           "val": "python:S1845",
-          "count": 1
-        },
-        {
-          "val": "css:S4656",
-          "count": 1
-        },
-        {
-          "val": "docker:S6470",
-          "count": 1
-        },
-        {
-          "val": "docker:S6471",
           "count": 1
         }
       ]
@@ -112,51 +96,34 @@
   ],
   "issues": [
     {
-      "key": "e3438b65-342e-4403-96ad-f669650d28ec",
-      "rule": "css:S4656",
-      "severity": "MAJOR",
-      "type": "BUG",
-      "component": "azmuth:azmuth.html",
-      "line": 585,
-      "message": "Duplicate property \"color\"",
-      "effort": "1min",
-      "tags": [],
-      "impacts": [
-        {
-          "softwareQuality": "RELIABILITY",
-          "severity": "MEDIUM"
-        }
-      ],
-      "cleanCodeAttributeCategory": "INTENTIONAL"
-    },
-    {
-      "key": "0d827caf-34b4-4b4d-884f-6ae31ad033d1",
-      "rule": "Web:InputWithoutLabelCheck",
-      "severity": "MAJOR",
-      "type": "BUG",
-      "component": "azmuth:azmuth.html",
-      "line": 889,
-      "message": "Associate a valid label to this input field.",
-      "effort": "5min",
+      "key": "114340ad-b312-4ce3-80bd-6efc9d2af6f5",
+      "rule": "docker:S6504",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "component": "azmuth:Dockerfile",
+      "line": 21,
+      "message": "Make sure the copied resource cannot be modified by a non-root user.",
+      "effort": "20min",
       "tags": [
-        "accessibility",
-        "wcag2-a"
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
       ],
       "impacts": [
         {
-          "softwareQuality": "RELIABILITY",
-          "severity": "MEDIUM"
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
         }
       ],
-      "cleanCodeAttributeCategory": "CONSISTENT"
+      "cleanCodeAttributeCategory": "RESPONSIBLE"
     },
     {
-      "key": "802f367e-0641-4719-9092-152f2ac29fd0",
+      "key": "ebe37666-6f27-4998-8212-83fc89b507ba",
       "rule": "javascript:S7773",
       "severity": "MINOR",
       "type": "CODE_SMELL",
       "component": "azmuth:azmuth.html",
-      "line": 2134,
+      "line": 2138,
       "message": "Prefer `Number.parseInt` over `parseInt`.",
       "effort": "2min",
       "tags": [
@@ -166,23 +133,23 @@
       ],
       "impacts": [
         {
-          "softwareQuality": "MAINTAINABILITY",
-          "severity": "LOW"
-        },
-        {
           "softwareQuality": "RELIABILITY",
           "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
         }
       ],
       "cleanCodeAttributeCategory": "CONSISTENT"
     },
     {
-      "key": "9d9fa366-98ee-439b-9e42-569f207a159b",
+      "key": "04bfc41b-caf4-4c27-b393-67435631de4f",
       "rule": "javascript:S7773",
       "severity": "MINOR",
       "type": "CODE_SMELL",
       "component": "azmuth:azmuth.html",
-      "line": 2333,
+      "line": 2337,
       "message": "Prefer `Number.parseFloat` over `parseFloat`.",
       "effort": "2min",
       "tags": [
@@ -192,23 +159,23 @@
       ],
       "impacts": [
         {
-          "softwareQuality": "MAINTAINABILITY",
-          "severity": "LOW"
-        },
-        {
           "softwareQuality": "RELIABILITY",
           "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
         }
       ],
       "cleanCodeAttributeCategory": "CONSISTENT"
     },
     {
-      "key": "135664d6-710c-4cf6-b21b-bbbfc6b526e9",
+      "key": "b4088c26-5576-4391-b9a9-adef4462692c",
       "rule": "javascript:S7773",
       "severity": "MINOR",
       "type": "CODE_SMELL",
       "component": "azmuth:azmuth.html",
-      "line": 2334,
+      "line": 2338,
       "message": "Prefer `Number.parseFloat` over `parseFloat`.",
       "effort": "2min",
       "tags": [
@@ -218,44 +185,23 @@
       ],
       "impacts": [
         {
-          "softwareQuality": "MAINTAINABILITY",
-          "severity": "LOW"
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
         },
         {
-          "softwareQuality": "RELIABILITY",
-          "severity": "MEDIUM"
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
         }
       ],
       "cleanCodeAttributeCategory": "CONSISTENT"
     },
     {
-      "key": "301a61ce-f437-4c73-a052-0dfa277cf779",
-      "rule": "Web:InputWithoutLabelCheck",
-      "severity": "MAJOR",
-      "type": "BUG",
-      "component": "azmuth:azmuth.html",
-      "line": 886,
-      "message": "Associate a valid label to this input field.",
-      "effort": "5min",
-      "tags": [
-        "accessibility",
-        "wcag2-a"
-      ],
-      "impacts": [
-        {
-          "softwareQuality": "RELIABILITY",
-          "severity": "MEDIUM"
-        }
-      ],
-      "cleanCodeAttributeCategory": "CONSISTENT"
-    },
-    {
-      "key": "4363627b-d399-494d-bfe0-071784ccf97a",
+      "key": "be034272-3e7f-4d63-9a46-d91f89264a0f",
       "rule": "javascript:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
       "component": "azmuth:azmuth.html",
-      "line": 1709,
+      "line": 1713,
       "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
       "effort": "20min",
       "tags": [
@@ -271,12 +217,12 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "98d6c24c-c942-4633-8a7a-15ea2afb56c4",
+      "key": "6021a131-ebd8-435e-8652-c367aaabbcb6",
       "rule": "javascript:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
       "component": "azmuth:azmuth.html",
-      "line": 1715,
+      "line": 1719,
       "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
       "effort": "20min",
       "tags": [
@@ -292,91 +238,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "3cbc0fbb-8f6b-4ea9-91f4-881339db0714",
-      "rule": "javascript:S6324",
-      "severity": "MAJOR",
-      "type": "BUG",
-      "component": "azmuth:azmuth.html",
-      "line": 1738,
-      "message": "Remove this control character.",
-      "effort": "5min",
-      "tags": [
-        "regex",
-        "type-dependent"
-      ],
-      "impacts": [
-        {
-          "softwareQuality": "RELIABILITY",
-          "severity": "MEDIUM"
-        }
-      ],
-      "cleanCodeAttributeCategory": "INTENTIONAL"
-    },
-    {
-      "key": "439ad703-ad59-40a1-ac2c-be85324a836d",
-      "rule": "javascript:S6324",
-      "severity": "MAJOR",
-      "type": "BUG",
-      "component": "azmuth:azmuth.html",
-      "line": 1738,
-      "message": "Remove this control character.",
-      "effort": "5min",
-      "tags": [
-        "regex",
-        "type-dependent"
-      ],
-      "impacts": [
-        {
-          "softwareQuality": "RELIABILITY",
-          "severity": "MEDIUM"
-        }
-      ],
-      "cleanCodeAttributeCategory": "INTENTIONAL"
-    },
-    {
-      "key": "ca1495de-4435-45f7-9cb8-383560bf7942",
-      "rule": "javascript:S6324",
-      "severity": "MAJOR",
-      "type": "BUG",
-      "component": "azmuth:azmuth.html",
-      "line": 1747,
-      "message": "Remove this control character.",
-      "effort": "5min",
-      "tags": [
-        "regex",
-        "type-dependent"
-      ],
-      "impacts": [
-        {
-          "softwareQuality": "RELIABILITY",
-          "severity": "MEDIUM"
-        }
-      ],
-      "cleanCodeAttributeCategory": "INTENTIONAL"
-    },
-    {
-      "key": "fc597276-a9b3-4520-9e97-b4c9c96a3881",
-      "rule": "javascript:S6324",
-      "severity": "MAJOR",
-      "type": "BUG",
-      "component": "azmuth:azmuth.html",
-      "line": 1747,
-      "message": "Remove this control character.",
-      "effort": "5min",
-      "tags": [
-        "regex",
-        "type-dependent"
-      ],
-      "impacts": [
-        {
-          "softwareQuality": "RELIABILITY",
-          "severity": "MEDIUM"
-        }
-      ],
-      "cleanCodeAttributeCategory": "INTENTIONAL"
-    },
-    {
-      "key": "7ad2d333-d928-4afb-9a53-9a6c405871ce",
+      "key": "85e7cab9-f84f-4964-8913-dbd722cd42da",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -397,7 +259,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "81eaed2c-e055-40ea-bba5-77225432786f",
+      "key": "bc63f74b-3d9e-4d87-8379-af24a9a2b195",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -418,7 +280,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "ba922aae-021e-4c50-ac0f-8a602e3f120a",
+      "key": "1743b393-c0d9-4a53-aeec-592c5ae83f04",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -439,51 +301,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "c06d999a-90e3-4bbc-a2d0-495ce189bf88",
-      "rule": "docker:S6471",
-      "severity": "MINOR",
-      "type": "VULNERABILITY",
-      "component": "azmuth:Dockerfile",
-      "line": 3,
-      "message": "The \"python\" image runs with \"root\" as the default user. Make sure it is safe here.",
-      "effort": "15min",
-      "tags": [
-        "cwe",
-        "dockerfile",
-        "former-hotspot"
-      ],
-      "impacts": [
-        {
-          "softwareQuality": "SECURITY",
-          "severity": "LOW"
-        }
-      ],
-      "cleanCodeAttributeCategory": "INTENTIONAL"
-    },
-    {
-      "key": "b92fbb97-c7e5-456a-85f7-06fadfad5d48",
-      "rule": "docker:S6470",
-      "severity": "CRITICAL",
-      "type": "VULNERABILITY",
-      "component": "azmuth:Dockerfile",
-      "line": 13,
-      "message": "Copying recursively might inadvertently add sensitive data to the container. Make sure it is safe here.",
-      "effort": "20min",
-      "tags": [
-        "cwe",
-        "dockerfile",
-        "former-hotspot"
-      ],
-      "impacts": [
-        {
-          "softwareQuality": "SECURITY",
-          "severity": "HIGH"
-        }
-      ],
-      "cleanCodeAttributeCategory": "INTENTIONAL"
-    },
-    {
-      "key": "e6e0ebb8-ee0a-4f1c-8141-3d48fa2dc066",
+      "key": "b92a8b1a-87d2-4b2f-b0b1-ae14cb6331d1",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -504,7 +322,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "e44747e2-ac98-4bc1-a5c9-bf84c308dadd",
+      "key": "91c1b32d-22ae-495f-906a-87c787675fb9",
       "rule": "python:S1845",
       "severity": "BLOCKER",
       "type": "CODE_SMELL",
@@ -525,7 +343,7 @@
       "cleanCodeAttributeCategory": "CONSISTENT"
     },
     {
-      "key": "a1fd9d71-8cff-4958-a3fc-58da889ab7fe",
+      "key": "8ce03c03-5b6b-434b-9e67-d0e1599036a3",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -546,7 +364,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "78ed25d3-8e04-480e-aad8-dfe259c55b0f",
+      "key": "2081469a-e704-45e3-96c4-7f6c0cbde792",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -567,7 +385,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "a3cdfd9e-75f3-4bdd-9210-cc5d3893b7f9",
+      "key": "3360f935-c293-43e6-9af8-be65bdd8f68e",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -588,7 +406,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "b1dfcf98-c389-4e16-9f70-5250c7edde3e",
+      "key": "831f2020-a1c1-41a9-ae1f-f860cb1aa490",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -609,7 +427,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "6afd62ff-53c5-401d-a19f-b0fef527abdb",
+      "key": "e155f96a-16e9-40f7-a776-c7efc550aa0a",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -630,7 +448,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "4f86f069-f6c0-41cd-811f-090651163954",
+      "key": "417c542b-b908-4e2b-868c-cda9f81f147e",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",

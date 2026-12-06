@@ -2,63 +2,63 @@
   "name": "Azmuth",
   "conditions": [
     {
-      "id": "d496c5fc-3db6-4e3a-b3f6-d234a5b84049",
-      "metric": "new_coverage",
-      "op": "LT",
-      "error": "80",
-      "isCaycCondition": true
-    },
-    {
-      "id": "5dad7cea-f926-4c77-9fa6-d2b59166faa6",
-      "metric": "new_duplicated_lines_density",
-      "op": "GT",
-      "error": "3",
-      "isCaycCondition": true
-    },
-    {
-      "id": "4eb58831-204c-459d-ab5a-f6488b7a77c7",
+      "id": "f7b699aa-e024-4f1b-9d55-8abaf3da2509",
       "metric": "new_security_hotspots_reviewed",
       "op": "LT",
       "error": "100",
       "isCaycCondition": true
     },
     {
-      "id": "eecbf6ad-81b2-4fd0-ba4d-fe48bc4e45ee",
+      "id": "4b1de3b1-03dd-4039-89eb-44e61c607445",
+      "metric": "new_duplicated_lines_density",
+      "op": "GT",
+      "error": "3",
+      "isCaycCondition": true
+    },
+    {
+      "id": "57124e67-3fba-4a05-ab89-72644601fdc0",
+      "metric": "new_coverage",
+      "op": "LT",
+      "error": "80",
+      "isCaycCondition": true
+    },
+    {
+      "id": "f5e2d291-49f9-4dfa-b091-cb1d7a39e507",
       "metric": "new_violations",
       "op": "GT",
       "error": "0",
       "isCaycCondition": true
     },
     {
-      "id": "f6d9d9b6-60a7-441f-bee1-d024a73ab4fa",
+      "id": "1e964497-a77b-44ce-a624-ce5b747a666c",
       "metric": "coverage",
       "op": "LT",
       "error": "80",
       "isCaycCondition": false
     },
     {
-      "id": "c60ff2de-9a49-4dc5-be5b-1fccfdbb0007",
+      "id": "7135b757-a618-48a8-aacb-cbe33fc60071",
       "metric": "duplicated_lines_density",
       "op": "GT",
       "error": "3",
       "isCaycCondition": false
     },
     {
-      "id": "823bffd1-35c7-4fc7-8204-02a40fb03924",
+      "id": "7f200f9b-ddd3-4812-b792-d2aa1855f26c",
       "metric": "reliability_rating",
       "op": "GT",
       "error": "1",
       "isCaycCondition": false
     },
     {
-      "id": "44581ce3-9c15-478e-a450-e25a6c8abc59",
+      "id": "ec95bfe5-6aac-47d0-911d-220d2e5f6570",
       "metric": "security_rating",
       "op": "GT",
       "error": "1",
       "isCaycCondition": false
     },
     {
-      "id": "2bd223b5-513f-4a04-99c4-b3369ec90847",
+      "id": "dcf9c7a7-04a1-40ae-b019-dbfc1ca97243",
       "metric": "sqale_rating",
       "op": "GT",
       "error": "1",

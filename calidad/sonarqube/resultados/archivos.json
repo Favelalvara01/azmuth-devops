@@ -1,10 +1,9 @@
 [
   {
     "archivo": "azmuth.html",
-    "bugs": "7",
     "code_smells": "5",
     "complexity": "1",
-    "ncloc": "2229"
+    "ncloc": "2233"
   },
   {
     "archivo": "servidor.py",
@@ -296,6 +295,11 @@
     "ncloc": "27"
   },
   {
+    "archivo": "Dockerfile",
+    "ncloc": "19",
+    "vulnerabilities": "1"
+  },
+  {
     "archivo": "skills/modos.py",
     "cognitive_complexity": "7",
     "complexity": "6",
@@ -315,11 +319,6 @@
     "complexity": "4",
     "coverage": "53.8",
     "ncloc": "13"
-  },
-  {
-    "archivo": "Dockerfile",
-    "ncloc": "11",
-    "vulnerabilities": "2"
   },
   {
     "archivo": "skills/sistema.py",
