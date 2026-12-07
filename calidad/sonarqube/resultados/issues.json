@@ -1,5 +1,5 @@
 {
-  "total": 17,
+  "total": 16,
   "facetas": [
     {
       "property": "severities",
@@ -10,7 +10,7 @@
         },
         {
           "val": "MINOR",
-          "count": 4
+          "count": 3
         },
         {
           "val": "BLOCKER",
@@ -34,11 +34,11 @@
           "count": 16
         },
         {
-          "val": "VULNERABILITY",
-          "count": 1
+          "val": "BUG",
+          "count": 0
         },
         {
-          "val": "BUG",
+          "val": "VULNERABILITY",
           "count": 0
         }
       ]
@@ -56,7 +56,7 @@
         },
         {
           "val": "LOW",
-          "count": 4
+          "count": 3
         },
         {
           "val": "INFO",
@@ -84,10 +84,6 @@
           "count": 2
         },
         {
-          "val": "docker:S6504",
-          "count": 1
-        },
-        {
           "val": "python:S1845",
           "count": 1
         }
@@ -96,29 +92,7 @@
   ],
   "issues": [
     {
-      "key": "114340ad-b312-4ce3-80bd-6efc9d2af6f5",
-      "rule": "docker:S6504",
-      "severity": "MINOR",
-      "type": "VULNERABILITY",
-      "component": "azmuth:Dockerfile",
-      "line": 21,
-      "message": "Make sure the copied resource cannot be modified by a non-root user.",
-      "effort": "20min",
-      "tags": [
-        "cwe",
-        "dockerfile",
-        "former-hotspot"
-      ],
-      "impacts": [
-        {
-          "softwareQuality": "SECURITY",
-          "severity": "LOW"
-        }
-      ],
-      "cleanCodeAttributeCategory": "RESPONSIBLE"
-    },
-    {
-      "key": "ebe37666-6f27-4998-8212-83fc89b507ba",
+      "key": "57a6e1fe-8cd6-4e06-95e0-a0ac697bd4cd",
       "rule": "javascript:S7773",
       "severity": "MINOR",
       "type": "CODE_SMELL",
@@ -144,7 +118,7 @@
       "cleanCodeAttributeCategory": "CONSISTENT"
     },
     {
-      "key": "04bfc41b-caf4-4c27-b393-67435631de4f",
+      "key": "80e12109-9ed6-493b-845b-eae4e526dd89",
       "rule": "javascript:S7773",
       "severity": "MINOR",
       "type": "CODE_SMELL",
@@ -170,7 +144,7 @@
       "cleanCodeAttributeCategory": "CONSISTENT"
     },
     {
-      "key": "b4088c26-5576-4391-b9a9-adef4462692c",
+      "key": "2f77f939-824d-4f06-babf-23fd8ac8fdb1",
       "rule": "javascript:S7773",
       "severity": "MINOR",
       "type": "CODE_SMELL",
@@ -196,7 +170,7 @@
       "cleanCodeAttributeCategory": "CONSISTENT"
     },
     {
-      "key": "be034272-3e7f-4d63-9a46-d91f89264a0f",
+      "key": "522d16f9-9726-4231-8fcf-eaeca0db476d",
       "rule": "javascript:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -217,7 +191,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "6021a131-ebd8-435e-8652-c367aaabbcb6",
+      "key": "fd33be9d-435d-4b9d-8ad9-e215c3418dfa",
       "rule": "javascript:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -238,7 +212,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "85e7cab9-f84f-4964-8913-dbd722cd42da",
+      "key": "d8337def-50e8-4b10-9f7d-6cb70c4b7b7b",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -259,7 +233,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "bc63f74b-3d9e-4d87-8379-af24a9a2b195",
+      "key": "524ccb39-804b-4dba-9ca6-02a6d9f30585",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -280,7 +254,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "1743b393-c0d9-4a53-aeec-592c5ae83f04",
+      "key": "315e8739-0616-4729-9ba8-99bbfd1ac547",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -301,7 +275,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "b92a8b1a-87d2-4b2f-b0b1-ae14cb6331d1",
+      "key": "a521fd83-7008-4b5e-840c-adc977fa4e20",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -322,7 +296,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "91c1b32d-22ae-495f-906a-87c787675fb9",
+      "key": "f2c47323-bd8d-4979-9eb8-fc5a907ab449",
       "rule": "python:S1845",
       "severity": "BLOCKER",
       "type": "CODE_SMELL",
@@ -343,7 +317,7 @@
       "cleanCodeAttributeCategory": "CONSISTENT"
     },
     {
-      "key": "8ce03c03-5b6b-434b-9e67-d0e1599036a3",
+      "key": "28bdccc1-ccde-4a35-8715-ab7d7b1de5d5",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -364,7 +338,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "2081469a-e704-45e3-96c4-7f6c0cbde792",
+      "key": "35c69508-6a10-4b03-8597-53a8bc649caa",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -385,7 +359,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "3360f935-c293-43e6-9af8-be65bdd8f68e",
+      "key": "ae6c9572-d2c3-4695-98be-64d72568e7e1",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -406,7 +380,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "831f2020-a1c1-41a9-ae1f-f860cb1aa490",
+      "key": "1b30d89d-23d0-45d7-b640-25e7999c8a3d",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -427,7 +401,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "e155f96a-16e9-40f7-a776-c7efc550aa0a",
+      "key": "9ce1307f-ed75-4a3c-a93c-df6efc5b5439",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",
@@ -448,7 +422,7 @@
       "cleanCodeAttributeCategory": "INTENTIONAL"
     },
     {
-      "key": "417c542b-b908-4e2b-868c-cda9f81f147e",
+      "key": "5e0dc24a-54c9-43d9-9569-95acaf591420",
       "rule": "python:S8786",
       "severity": "MAJOR",
       "type": "CODE_SMELL",

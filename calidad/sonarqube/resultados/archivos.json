@@ -296,8 +296,7 @@
   },
   {
     "archivo": "Dockerfile",
-    "ncloc": "19",
-    "vulnerabilities": "1"
+    "ncloc": "20"
   },
   {
     "archivo": "skills/modos.py",
