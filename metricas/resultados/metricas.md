@@ -1,6 +1,6 @@
 ## 📊 Métricas de calidad — Azmuth
 
-_Generado: 2026-12-06 23:19_
+_Generado: 2026-12-06 23:58_
 
 ### Métricas de producto
 
@@ -9,9 +9,9 @@ _Generado: 2026-12-06 23:19_
 | Complejidad ciclomática promedio | 3.67 (390 funciones) |
 | Complejidad máxima | 16 |
 | Funciones en rango A-B (simples) | 94.36 % |
-| Cobertura de código | 89.28 % |
+| Cobertura de código | 89.25 % |
 | Tamaño | 5015 SLOC (5.01 KLOC) |
-| Densidad de defectos | 5.38 defectos/KLOC |
+| Densidad de defectos | 5.58 defectos/KLOC |
 | Defectos abiertos | 0 (0.0/KLOC) |
 | Índice de mantenibilidad promedio | 66.35 |
 
@@ -34,18 +34,18 @@ _Generado: 2026-12-06 23:19_
 
 | Métrica | Valor |
 |---|---|
-| Tiempo medio de detección (MTTD) | 399.88 h (16.66 días) |
-| Tiempo medio de reparación (MTTR) | 4.26 h (255 min) |
+| Tiempo medio de detección (MTTD) | 385.6 h (16.07 días) |
+| Tiempo medio de reparación (MTTR) | 4.11 h (246 min) |
 | Defectos detectados en pruebas | 10 |
-| Eficiencia de remoción antes de producción (DRE) | 59.26 % |
-| Defectos por fase | {'revision': 6, 'pruebas': 10, 'produccion': 10} |
+| Eficiencia de remoción antes de producción (DRE) | 60.71 % |
+| Defectos por fase | {'revision': 7, 'pruebas': 10, 'produccion': 10} |
 | Pruebas automatizadas | 711/720 aprobadas, 0 fallidas, 9 defectos conocidos (xfail) |
 
 ### Métricas de proyecto
 
 | Métrica | Valor |
 |---|---|
-| Eficacia de la revisión | 22.22 % (6/27) |
+| Eficacia de la revisión | 25.0 % (7/28) |
 | Desviación total de tiempo | 19.61 % (122.0 h reales vs 102.0 h) |
 | Velocidad promedio | 7.45 puntos/sprint |
 
@@ -57,7 +57,7 @@ _Generado: 2026-12-06 23:19_
 | 4 | IA y memoria | 12.0 | 13.0 | 8.33 | 603 | 1 | 1.66 |
 | 5 | Interfaz y servidor | 10.0 | 16.0 | 60.0 | 808 | 8 | 9.9 |
 | 6 | Persistencia SQLite | 6.0 | 5.0 | -16.67 | 236 | 0 | 0.0 |
-| 7 | DevOps | 8.0 | 9.0 | 12.5 | 0 | 1 | N/A |
+| 7 | DevOps | 8.0 | 9.0 | 12.5 | 0 | 2 | N/A |
 | 8 | Modo escritorio y apps | 10.0 | 12.0 | 20.0 | 392 | 0 | 0.0 |
 | 9 | Correccion de defectos | 4.0 | 3.0 | -25.0 | 0 | 0 | N/A |
 | 10 | Calidad y seguridad | 8.0 | 7.0 | -12.5 | 157 | 0 | 0.0 |

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-06 23:19",
+  "generado": "2026-12-06 23:58",
   "producto": {
     "complejidad": {
       "funciones_analizadas": 390,
@@ -385,7 +385,7 @@
       }
     },
     "cobertura": {
-      "total": 89.28,
+      "total": 89.25,
       "por_archivo": {
         "acciones_remotas.py": 100.0,
         "adjuntos.py": 92.65,
@@ -430,15 +430,15 @@
         "skills/tiempo.py": 94.5,
         "skills/web.py": 75.0,
         "sse.py": 100.0,
-        "tematicas.py": 97.79,
+        "tematicas.py": 97.42,
         "voice.py": 72.88
       },
-      "lineas_cubiertas": 3124,
+      "lineas_cubiertas": 3123,
       "lineas_ejecutables": 3499
     },
     "densidad_defectos": {
-      "defectos_totales": 27,
-      "por_kloc": 5.38,
+      "defectos_totales": 28,
+      "por_kloc": 5.58,
       "abiertos": 0,
       "abiertos_por_kloc": 0.0,
       "por_archivo": {
@@ -458,20 +458,20 @@
         "tests/conftest.py": 1,
         "tematicas.py": 1,
         "tests/selenium/conftest.py": 1,
-        "Dockerfile": 1,
+        "Dockerfile": 2,
         "azmuth.html": 1
       }
     },
     "mantenibilidad_promedio": 66.35
   },
   "proceso": {
-    "mttd_horas": 399.88,
-    "mttd_dias": 16.66,
-    "mttr_horas": 4.26,
-    "mttr_minutos": 255,
-    "defectos_reparados": 27,
+    "mttd_horas": 385.6,
+    "mttd_dias": 16.07,
+    "mttr_horas": 4.11,
+    "mttr_minutos": 246,
+    "defectos_reparados": 28,
     "defectos_por_fase": {
-      "revision": 6,
+      "revision": 7,
       "pruebas": 10,
       "produccion": 10
     },
@@ -479,7 +479,7 @@
       "detectados_en_pruebas": 10,
       "graves_detectados_en_pruebas": 3,
       "graves_totales": 8,
-      "dre_porcentaje": 59.26,
+      "dre_porcentaje": 60.71,
       "porcentaje_pruebas_vs_produccion": 50.0
     },
     "ejecucion_pruebas": {
@@ -487,14 +487,14 @@
       "aprobadas": 711,
       "fallidas": 0,
       "defectos_conocidos_xfail": 9,
-      "tiempo_seg": 58.73
+      "tiempo_seg": 66.81
     }
   },
   "proyecto": {
     "eficacia_revision": {
-      "defectos_en_revision": 6,
-      "defectos_totales": 27,
-      "porcentaje": 22.22
+      "defectos_en_revision": 7,
+      "defectos_totales": 28,
+      "porcentaje": 25.0
     },
     "desviacion": {
       "horas_estimadas": 102.0,
@@ -589,7 +589,7 @@
           "desviacion_porcentaje": 12.5,
           "puntos_historia": 5,
           "sloc": 0,
-          "defectos": 1,
+          "defectos": 2,
           "densidad_defectos_kloc": null,
           "horas_por_punto": 1.8
         },
